@@ -1,0 +1,150 @@
+{
+  "schema": "emofilm-reconstruction-kernels-v1",
+  "scope": "Frozen checkpoint inference and saved coefficient application; no training or readout fitting",
+  "active_reconstruction_methods": [
+    "full",
+    "block_pca1"
+  ],
+  "historical_adjustment_only": "pca2 retained internally in the original five-member primary Holm families; not a scientific output",
+  "sources": {
+    "independent_feeling_readout_2026-10-17/core.py": "5a4c46009b0b36eb4c033d9ce5f191d50bbe70740ed921ce54c5e9818a45747e",
+    "component_derivation_tests_2026-10-17/score.py": "16287ed137ba6a0716a0241077553a24f1bb751ed3e7d494189870326b2677c8",
+    "component_derivation_tests_2026-10-17/summarize.py": "7c222e28b85cedf2d0b0b290c542e30b91ebbeec550605113785b001c04e5d43",
+    "component_derivation_tests_2026-10-17/readouts.py": "52f88a225558bf1c9887ae59f4048ecf8a37b4e70a03344481d20917ff8a545a",
+    "component_derivation_tests_2026-10-17/component_model.py": "86a82930447040d021631672464a58889e698c82f2b13c8f0a33fb50d2e0a219",
+    "component_derivation_tests_2026-10-17/train_targets.py": "bad16bf495c9d6c8ec683d9ef5058450a072594d830a1a6a52307ce828efd8a6",
+    "component_pool_refit_2026-10-19/analyze.py": "de4eeecb8f44b2c6c80a923f99eb15aa29711b44681154525fd72b1e5a7b9e29",
+    "deployment_autodl_2026-10-15/stability_v2_2026-10-15/train_stable.py": "f732fbd20aa60f10986d6c27594a07345157a0feed75360c65aeec1e56be0398",
+    "cloud_bundle/src/train.py": "c3af9965d5142a4967a8e318288fc927dbb6179bf8442dff283cd040dc1e347a",
+    "cloud_bundle/src/legacy_models.py": "c2f3e21fcc7c101fa06de49a61055090726cfca1dd27c7e3a300c64dec1e0b25"
+  },
+  "extractions": {
+    "src/emofilm_cpm/_reconstruction_kernels.py": {
+      "metrics": "beee721966b645c6ba846fd822dc224983c1a769e1227bcede4d1640695f1b20",
+      "deduplicate": "b7429b6939dfbbc3bfffd706725a074d98d8729f08f10fca8e9c73e51323b302",
+      "score_saved": "e6f0fe433267ed0b805d09e36ce2040b8a24b1ef0632ba800c2888f71bbd2e8b",
+      "comparisons": "6b145e3ab31abd9851b30edfddbf6227b1365df5c72f651903cf0504af00b198"
+    },
+    "src/emofilm_cpm/_reconstruction_models.py": {
+      "TargetExcludedModel": "7d148a90531eea5f54cb7d3d2f7b5ed693aa0dc085fee6abc0fe5ac13542de62",
+      "window_item": "ee252274e0b6bc41cbf0309e4bce53221e54a8fa346a43026daa622e8ca7f572",
+      "quality_from_arrays": "aeb46a32c52eeb9f2e114a555e325f9260607b2b35a9380ef9fd7bd16d94f193"
+    },
+    "src/emofilm_cpm/_pool_kernels.py": {
+      "metrics": "031564857d4bd46369ad8f833c0d274f04c4dc00affb3262eaefbb89c8468dde",
+      "variants": "47e9971900ef0c5c8264d8a7ef7eb3cb1f903a0b071d9be051e43506b1f258ae",
+      "holm": "2637bdc2f42fea6e5d3d58e8c7382dad2163690d09eb1fd97a2917e0a3d3e009",
+      "summarize": "3cf59fd1d73c1b02364164fbc3c3d80e4e8cb7f34f7e3a2a62e95065cf578f29"
+    }
+  },
+  "transformations": [
+    "AST unparse changes formatting only for extracted whole definitions.",
+    "score_saved contains the original score.main marker-loop arithmetic, before CSV writes, with explicit arguments and return.",
+    "window_item is the original Windows.__getitem__ renamed; inference always sets augment=False.",
+    "quality_from_arrays extracts the original evaluate quality block and returns it.",
+    "Imports are packaged NumPy/pandas/SciPy/Torch and sibling model definitions; no machine globals or private imports.",
+    "I/O orchestration and inventory/guards are independent code. Summary groupby order and statistical families follow original summarize.py and analyze.py."
+  ],
+  "ast_fingerprint_normalization": "JSON AST type/field tree, omitting empty lists and None, sorted keys, compact separators; ignores source locations",
+  "references": [
+    {
+      "destination": "reference/reconstruction/condition_summary.csv",
+      "source": "component_derivation_tests_2026-10-17/summary/condition_summary.csv",
+      "source_sha256": "5e7c5a59213f6367d433cf09eacd80e9c82c3468af3a343cc6e0fdaec66d32b9",
+      "rows": 60
+    },
+    {
+      "destination": "reference/reconstruction/film_metrics.csv",
+      "source": "component_derivation_tests_2026-10-17/summary/film_metrics.csv",
+      "source_sha256": "ac97f0faf9f90dac91c3ccd4337be35f0a46713d93c305f4cbb11dc330194ab9",
+      "rows": 280
+    },
+    {
+      "destination": "reference/reconstruction/planned_contrasts.csv",
+      "source": "component_derivation_tests_2026-10-17/summary/planned_contrasts.csv",
+      "source_sha256": "7558c1c770e3ad28af222fd98491bdfbdf68e7ac3f59ba407a3a2702efba7ffd",
+      "rows": 16
+    },
+    {
+      "destination": "reference/component_pool/neural/condition_summary.csv",
+      "source": "component_pool_refit_2026-10-19/neural/condition_summary.csv",
+      "source_sha256": "0373332be3d96c6dcf9091d7e0df59726b46a236f3d28e266bcd97d2c960fd0a",
+      "rows": 150
+    },
+    {
+      "destination": "reference/component_pool/neural/film_metrics.csv",
+      "source": "component_pool_refit_2026-10-19/neural/film_metrics.csv",
+      "source_sha256": "acad1dd8ce6fbde0ead6ca0ec6428f598fbada10a01b85e79c5ed296f9442d26",
+      "rows": 700
+    },
+    {
+      "destination": "reference/component_pool/neural/contrasts.csv",
+      "source": "component_pool_refit_2026-10-19/neural/contrasts.csv",
+      "source_sha256": "a06f75bc6356d8f76a0932f4b5a14607bd2244e58a9dcc0217d3cd88a0d5faad",
+      "rows": 49
+    },
+    {
+      "destination": "reference/component_pool/annotation_matched/condition_summary.csv",
+      "source": "component_pool_refit_2026-10-19/annotation_matched/condition_summary.csv",
+      "source_sha256": "cf1a5866ce8e265ec2e73096d9cfcb5cba97094f48d2d6efc63b5551a9103e93",
+      "rows": 150
+    },
+    {
+      "destination": "reference/component_pool/annotation_matched/film_metrics.csv",
+      "source": "component_pool_refit_2026-10-19/annotation_matched/film_metrics.csv",
+      "source_sha256": "61acd011d3bf3a361f1d41b5f0f10dcc75334f5418d3ceba29d9e5aeab7fdef0",
+      "rows": 700
+    },
+    {
+      "destination": "reference/component_pool/annotation_matched/contrasts.csv",
+      "source": "component_pool_refit_2026-10-19/annotation_matched/contrasts.csv",
+      "source_sha256": "1ea7a8bdf9ad44583715624069e12eef582edd527c912d7a2ebe8cf36244da18",
+      "rows": 49
+    }
+  ],
+  "reference_transform": "Current reconstruction methods only; remove the legacy PC2 contrast after retaining its contribution to the stored five-test Holm adjustment. Pool reference rows unchanged; CSVs serialized with pandas.",
+  "input_layout": {
+    "source": [
+      "policy.json",
+      "tasks.json",
+      "preflight.json",
+      "readouts/complete.json",
+      "readouts/fit_manifest.csv",
+      "readouts/<target>.npz",
+      "training/<task>/<subject>/complete.json",
+      "scores/<task>/<subject>/complete.json",
+      "scores/<task>/<subject>/predictions.npz"
+    ],
+    "pool": [
+      "readouts/complete.json",
+      "readouts/fit_manifest.csv",
+      "readouts/<target>.npz",
+      "neural/complete.json",
+      "annotation_matched/complete.json"
+    ],
+    "weights": [
+      "<task>/<subject>/best_model.pt",
+      "<task>/<subject>/predictions.npz"
+    ]
+  },
+  "export": {
+    "stage": "export-list",
+    "schema": "Parent artifacts.pack inventory: files[{source:absolute-local-path,path:relative-group-path,bytes,sha256}]",
+    "group": "reconstruction",
+    "prefixes": [
+      "source",
+      "pool",
+      "weights"
+    ],
+    "file_count_with_weights": 3019,
+    "bundle": "Separate prepared bundle, not duplicated in this group",
+    "metadata": "Copy byte-for-byte; original path strings are opaque provenance, never runtime inputs"
+  },
+  "limitations": [
+    "No neural training, optimizer, readout refitting, fMRI preprocessing, plots, or private code imports.",
+    "Frozen reconstruction supports saved float32 means or historical float64 means reconstructed from recovered pre-dedup predictions.",
+    "Only full and block_pca1 are reconstruction scientific outputs. Historical PC2 participates only in the original Holm-family calculation and precision checks.",
+    "Pool uses the current pinned neural/aligned scoring implementation with saved coefficients. Historical fitting and aligned-annotation code hashes differ and are reported; no claim of reproducing an unpinned historical refit.",
+    "All-mode encoder replay requires a matching five-target pilot receipt, verifies its files and source inventory, and infers only 595 remaining folds."
+  ]
+}

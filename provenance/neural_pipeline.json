@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "boundary": "Prepared canonical all399 windows and frozen checkpoints; no MRI/ROI preprocessing, fitting, training or plotting.",
+  "runtime": {
+    "python": ">=3.9",
+    "tested_python": "3.11.13",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "torch": "2.8.0",
+    "device": "cpu",
+    "dtype": "float32",
+    "batch_size": 128,
+    "dependencies": [
+      "numpy",
+      "scipy",
+      "pandas",
+      "torch"
+    ]
+  },
+  "source_extractions": [
+    {
+      "path": "src/emofilm_cpm/_route_definitions.py",
+      "original": "component_route_controls_2026-10-17/component_models.py",
+      "source_sha256": "e83240b9dcffaa2fb391fbf4b6729d52d86d2659760b72ed17158cec7cf22f9a",
+      "definitions_ast_sha256": {
+        "ComponentRouteModel": "34f2cc2465757ae54e250f6b63cfc6039e442130923aea06d162ba112f9533a4"
+      }
+    },
+    {
+      "path": "src/emofilm_cpm/_matched_definitions.py",
+      "original": "matched_temporal_increment_2026-10-20/common.py",
+      "source_sha256": "06fe2eb009b7f27ee25c0acfab1f66c3cf6a97bf9d5f2000b61537df2f38a41f",
+      "definitions_ast_sha256": {
+        "standardize_fit": "701c90283615820ee334a9a164569ee16de8a3a297c775e9faae95530778def0",
+        "TemporalReadout": "6582e5870492502cbc2a4098b56efdda4421fc3aeb501894ca883d19babeb4bc",
+        "deduplicate": "816d0e9268cf1e61dae647afd591f8ab10216dddb7a11995162fe46cc7bdd4e3",
+        "metrics": "015f188f2dd76364c65818878cacce0f406170941998b689af551d98fcb95b69",
+        "score": "143edbec68ba72f38ddaddeee37922d3943eeb9b9e3caeb62fd4b5d3a08c4114"
+      }
+    },
+    {
+      "path": "src/emofilm_cpm/replay_ablation.py",
+      "original": "replay_validation_2026-10-22/replay_ablation.py",
+      "source_sha256": "6cfdb0a708a0d3b137bb11ebdde9b89e83229cd52b4ff34c3e786bcbdf3e6d71",
+      "definitions_ast_sha256": {
+        "strict_array": "5c3b2fcb0abb2cd7a37799e72b290a142d0b4fb9cd70f792186b3860909c0468",
+        "prediction_difference": "7b473320ea063e0f44656f574ada6804f041674fee83b9798eaf0868ea2c8152",
+        "metric_difference": "9dc9c9b324d29b5c66fb73b797d42affe090c49ee55e02edc72087271e35f372",
+        "compare_record": "6f2f4066a3bd8a8899fc5ac469039f7538c8ecb25f99985dc67541b431ebdbb9",
+        "reconstruct": "652dd3e1c210f06fe3df0b125f06d6b7156c38fa92df4581c7972b310c741300"
+      }
+    },
+    {
+      "path": "src/emofilm_cpm/replay_routes.py",
+      "original": "replay_validation_2026-10-22/replay_routes.py",
+      "source_sha256": "5b7638dbd249d2f70a919449a485954a33df0833d4741424548f85978f89920a",
+      "definitions_ast_sha256": {
+        "apply_leaky": "f9b439d186378dd80d983cec8753738cca54b51ac80c1457949131552ae97f2b",
+        "validate_saved": "884e0ff397a8f1526faaa3e262eb8398c2be9860fa0f7bf5a8c7a6ff1055bf1a",
+        "compare_arrays": "b3d65b836cdd6f7fb1290f4cb253e8b33a4ab89bc2eb7061d419974ec341ee92"
+      }
+    },
+    {
+      "path": "src/emofilm_cpm/replay_main.py",
+      "original": "replay_validation_2026-10-22/consolidate_recovered_replay.py",
+      "source_sha256": "e7954132394070831484e2816f805e5624a81c62b3ab488b3beaf67fddc32a9f",
+      "definitions_ast_sha256": {
+        "paired": "1f0aafdf088ec26a5b827965d8e5f4355ca99903b511782ef3b0b82b145935a1",
+        "aggregate": "b15fc8be3987d90b1ae42abaf66d9f6874d01be1813bfa44e1d28d6bf6bc337c"
+      }
+    }
+  ],
+  "audited_wrappers": {
+    "main": "4e2ae6ee0b13effa2bcd810dd8abea9ed18c33c1b9bcffbcf63a30c200d528fd",
+    "matched": "ed5e81e28af1282d5d0c4b3ec1404812de7042ce729979c6521fe3cf73e5afb6",
+    "historical_routes": "503aa758724a079f89ac36b0053755161410940fabbc9a31f1b2ea82cf1ca150",
+    "ablation_original_protocol": "c070f30b3de7f56427905aa9cebad2e10f1a169858a02d3479caf300328dfe17"
+  },
+  "artifact_contract": {
+    "author_export": {
+      "files": [
+        {
+          "source": "absolute author-side source only",
+          "path": "normalized relative delivery path",
+          "bytes": "positive integer",
+          "sha256": "original byte SHA256"
+        }
+      ]
+    },
+    "delivered_manifest": "artifacts.json from emofilm_cpm.artifacts.pack; all original scientific metadata remains byte-identical",
+    "prepared": [
+      "config/protocol.json",
+      "manifests/release_sha256.json",
+      "manifests/columns.json",
+      "manifests/window_index.json",
+      "manifests/fold_window_hashes.json",
+      "manifests/tasks_initial4.json",
+      "manifests/runs.csv",
+      "manifests/fold_indices/*_{train,validation,test}.npy",
+      "data/windows/{fmri421,targets,subject_code,run_index,start_tr}.npy"
+    ],
+    "main": [
+      "checkpoints/<task>/<subject>/{complete.json,best_model.pt,predictions.npz}",
+      "references/{fold_metrics,paired_comparisons}.csv"
+    ],
+    "routes": [
+      "checkpoints/<task>/<subject>/{complete.json,best_model.pt,predictions.npz}"
+    ],
+    "matched": [
+      "seal.json",
+      "manifest.json",
+      "protocol.json",
+      "sources/<task>/<subject>/{complete.json,best_model.pt}",
+      "features/seedN/<subject>/{complete.json,test.npz,validation.npz}",
+      "results/seedN/<subject>/{complete.json,predictions.npz,scores.json}",
+      "readouts/<exact original head_paths>/{complete.json,model.pt,scaler.npz}"
+    ],
+    "ablation": [
+      "references/<task>/<subject>/{complete.json,predictions.npz}",
+      "Reuse main pack with --main-source; do not duplicate weights"
+    ],
+    "excluded": [
+      "historical executable Python sources",
+      "dispatch files",
+      "credentials",
+      "training histories",
+      "unconsumed logs",
+      "source encoder predictions in matched pack",
+      "unconsumed film_feature_scores in matched pack"
+    ],
+    "export_functions": {
+      "main": "replay_main.export_inventory(local_inventory, frozen_main_reference_directory)",
+      "routes": "replay_routes.export_inventory([old_training_root, resume_training_root])",
+      "matched": "replay_matched.export_inventory(matched_source_root)",
+      "ablation": "replay_ablation.export_inventory(original_ablation_reference_root)"
+    }
+  },
+  "scientific_scope": {
+    "main": "Exact 21 conditions x ten seeds x canonical noncontiguous30 participants; fresh fold/seed/participant/condition tables and preserved 44 paired contrasts.",
+    "routes": "Other four components, seeds4/5/42/456 only. Historical123 is excluded, not merged. Original Holm families and Feeling comparisons require --main-replay from fresh complete main inference.",
+    "matched": "120 initial4 folds. Original cached calibration C and saved scaler; fresh test C and separately reported cached-feature head inference; C/S/CS readouts and Feeling4 subset [0,1,4,5].",
+    "ablation": "480 initial4 no-skip Feeling4/7, ROI400/421. Means over all overlapping test windows and time; four30-channel blocks, not per-batch or deduplicated means."
+  },
+  "tolerances": {
+    "main_routes_ablation": {
+      "mean_r_absolute": 0.0001,
+      "item_r_absolute": 0.0005,
+      "prediction_rmse_per_saved_sd": 0.005
+    },
+    "matched": {
+      "mean_r_absolute": 0.0001,
+      "prediction_rmse_per_saved_sd": 0.005
+    },
+    "ablation_delta_r_absolute": 0.0001
+  },
+  "portable_validation": {
+    "focused_tests_passed": 13,
+    "original_source_sha_and_extracted_ast_equivalence": true,
+    "owned_files_content_scan_passed": 8,
+    "real_pilots": {
+      "main": {
+        "folds": 42,
+        "coverage": "Every canonical ROI/condition/activation-revision variant",
+        "status": "PARTIAL_NUMERICAL_REPLAY_PASS",
+        "receipt_sha256": "64950764c1abdc061cd55111d323b5125b9c56ec3cbf05d3e211ae72281e28ea",
+        "max_abs_mean_r_delta": 0.00004783331581037498,
+        "max_abs_item_r_delta": 0.00012413104536301844,
+        "max_prediction_rmse_per_saved_sd": 0.001201943270209329
+      },
+      "routes": {
+        "folds": 32,
+        "coverage": "Both historical policies x ROI400/421 x other four targets x skip/no-skip; no seed123",
+        "status": "PARTIAL_NUMERICAL_REPLAY_PASS",
+        "receipt_sha256": "26945ec1d81fb5e0416079d4d4bf662deebf3895108fc25d7f88485f840f9c9f",
+        "max_abs_mean_r_delta": 0.00006536355766195712,
+        "max_abs_item_r_delta": 0.00012153489528088368,
+        "max_prediction_rmse_per_saved_sd": 0.0013555388518381784
+      },
+      "matched": {
+        "folds": 1,
+        "coverage": "Seed0/sub-S01, all C/S/CS heads and full encoder-to-readout chain",
+        "status": "PARTIAL_NUMERICAL_REPLAY_PASS",
+        "receipt_sha256": "d441e3394f54d2aaaf0a6c34f08e77cd2e0e65e18eaa2468f833b26eaa560f8a",
+        "max_abs_primary_r_delta": 0.000059858202182572207,
+        "max_prediction_rmse_per_saved_sd": 0.0008021413211367468
+      },
+      "ablation": {
+        "folds": 4,
+        "coverage": "ROI400/421 x Feeling4/7 no-skip, seed0/sub-S01, all four ablations",
+        "status": "PARTIAL_NUMERICAL_REPLAY_PASS",
+        "receipt_sha256": "a368a7698f17b9482c43b8073aa2c2c6538c2cf19111ca3ae19bd2a6fe5923ad",
+        "max_abs_delta_r_error": 0.00001721685692690489,
+        "max_prediction_rmse_per_saved_sd": 0.0010722522714154382
+      }
+    },
+    "inputs_unchanged": true,
+    "neural_training": false,
+    "data_or_weight_uploads_by_this_worker": false,
+    "limitation": "Portable entrypoints have bounded real pilots, not a new full6300/1920/120/480 run. Fresh full-grid aggregation has synthetic regression coverage. Independent post-review remains required."
+  },
+  "review_status": "Independent post-review passed for numerical definitions, splits, scoring, aggregation, Holm families and bounded pilot coverage. Matched aggregation also reproduces the original bootstrap intervals and two-contrast Holm correction from all 120 prior replay folds. User-provided local inputs are required; no data or weights are hosted on GitHub."
+}
+

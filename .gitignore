@@ -14,6 +14,10 @@ dist/
 outputs/
 data/
 checkpoints/
+replay-inputs/
+.venv-reproduction/
+.downloads/
+*.tar.gz
 *.pt
 *.pth
 *.ckpt

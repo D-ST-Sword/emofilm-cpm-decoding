@@ -4,15 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "emofilm-cpm-decoding"
-version = "0.1.0"
-description = "Audited numerical core and frozen-result verification for Emo-FilM CPM decoding"
+version = "0.2.0"
+description = "Frozen-checkpoint inference and reproducible analyses for Emo-FilM CPM decoding"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = ["numpy>=1.26,<3", "scipy>=1.13,<2", "pandas>=2.2,<3"]
 
 [project.optional-dependencies]
 models = ["torch==2.8.0"]
-spatial = ["nilearn>=0.10,<0.13"]
+analyses = ["scikit-learn==1.7.2"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -1,0 +1,6 @@
+# Python 3.11; frozen CPU inference and statistical analysis, not GPU training.
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+scikit-learn==1.7.2
+torch==2.8.0

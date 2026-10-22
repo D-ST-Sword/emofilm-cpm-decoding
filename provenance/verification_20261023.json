@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-23",
+  "neural_training": false,
+  "unit_tests_passed": 152,
+  "data_hosted_in_github": false,
+  "scope": "Prepared-input and frozen-weight verification; not raw MRI preprocessing",
+  "portable_analysis_receipts": {
+    "spatial_behavior": {
+      "receipt": "portable_release_2026-10-23/cpu_final_pack/verification.json",
+      "receipt_sha256": "443b5f79b35ecf139678902404315d04f560055619c64cb9961694e7a180ff0e",
+      "status": "PASS",
+      "inputs_unchanged": true
+    },
+    "strict_residual": {
+      "receipt": "portable_release_2026-10-23/residual_final_pack/complete.json",
+      "receipt_sha256": "e64c3d86c74470cd777e59ac243ce9582fa35c0fececb54382721b64d07fdb9a",
+      "status": "COMPLETE",
+      "inputs_unchanged": true
+    },
+    "physiology": {
+      "receipt": "portable_release_2026-10-23/physiology_final_pack/summary.json",
+      "receipt_sha256": "c3cefd5d0952ea8dbeaaa2ab28e27bed43d04e1cd2630d18a03397194a4643e8",
+      "status": "PASS",
+      "inputs_unchanged": true
+    },
+    "reconstruction": {
+      "receipt": "portable_reconstruction_all600_py311_20261023/replay_status.json",
+      "receipt_sha256": "b6acddbe4e935d5a56b47ca1ac39bb13393c35c777a8bf7eec01b8ca948cb44d",
+      "status": "ALL600_PASS",
+      "inputs_unchanged": true
+    },
+    "component_pool": {
+      "receipt": "portable_component_pool_all600_py311_20261023/replay_status.json",
+      "receipt_sha256": "7749f14376b22fbfa8b0b77c6d3c8ffef9173c9ab938be8a1c8eee69a4e68359",
+      "status": "ALL600_PASS",
+      "inputs_unchanged": true
+    }
+  },
+  "prior_replay_aggregation": {
+    "main_folds": 6300,
+    "paired_comparisons": 44,
+    "max_delta_change": 4.215853054503893e-06,
+    "decisions_changed": 0,
+    "other_component_route_folds": 1920,
+    "route_tests": 24,
+    "max_route_delta_change": 4.450860910297505e-06,
+    "route_decisions_changed": 0
+  },
+  "matched_replay_aggregation": {
+    "folds": 120,
+    "output_tables": 15,
+    "bootstrap_draws": 20000,
+    "holm_family_size": 2,
+    "status": "PASS",
+    "execution": "Aggregation of saved_arrays, head_replay and full_chain scores from the completed checkpoint replay; no new network inference"
+  }
+}

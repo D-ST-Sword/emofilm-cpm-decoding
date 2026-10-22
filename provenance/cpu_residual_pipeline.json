@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "source_equivalence": [
+    {
+      "path": "src/emofilm_cpm/_analysis_common.py",
+      "original": "cloud_bundle/src/common.py",
+      "source_sha256": "bd5b8f84fdd264261dda0f5f01b5dbdcdeb92abeddd2386c1a0856baa0bca7aa",
+      "verified_definitions": ["sha256", "write_json", "supported_interp", "window_starts", "correlation", "folds", "spatial_design"],
+      "ast_equal": true
+    },
+    {
+      "path": "src/emofilm_cpm/_cpu_kernel.py",
+      "original": "cloud_bundle/src/recompute_cpu.py",
+      "source_sha256": "5b398e7b3d90c6daaa3604d0fd4444b2e8b3866aaa426b6bee07f203cfa38464",
+      "verified_definitions": ["Accumulator", "clustering", "main"],
+      "ast_equal": true
+    },
+    {
+      "path": "src/emofilm_cpm/residual_inference.py",
+      "original": "feeling_residual_check_2026-10-21/inference_2026-10-22/run.py",
+      "source_sha256": "60ccbd989b8a8d2a000f37be2b563f888af7423216b226a571a030bd5c8bc5f2",
+      "verified_definitions": ["sha", "write_json", "project", "pearson_columns", "shifted_partial_curves", "holm", "aggregate_items"],
+      "ast_equal": true
+    }
+  ],
+  "adaptations": [
+    "Package-relative imports replace archive imports.",
+    "Explicit input and fresh output paths replace machine-specific locations.",
+    "Original numerical kernels remain unchanged; wrappers verify protocol, identities, files and output coverage.",
+    "Residual input inventory retains relative prediction paths and only the target definitions consumed by the strict partial-correlation analysis."
+  ],
+  "protocol_sha256": "80326eb2e6abc85ddb1d8912c3a3531d821ce2f880cddfe74c912f9ccd69c263",
+  "strict_residual_protocol_sha256": "0e0b37f5e2b2035c2cb068c522f8a8b60b9345eacdae131d20472a8267a08d47",
+  "scope": {
+    "spatial_runs": 399,
+    "participants": 30,
+    "films": 14,
+    "behavioral_ridge_fits": 150,
+    "cpu_result_files": 81,
+    "residual_prediction_files": 300,
+    "neural_training": false,
+    "raw_mri_preprocessing": false,
+    "figures": false
+  }
+}

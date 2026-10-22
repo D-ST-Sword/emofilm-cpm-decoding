@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "entrypoint": "python -m emofilm_cpm.physiology_analysis",
+  "upstream": {
+    "replay_validation_2026-10-22/replay_physiology.py": "8b603395cde243f284a6fafd258731b9733193b514ab648a9db631638865abfc",
+    "cloud_bundle/src/prepare_physiology.py": "4b46f623fe5f0f040ecc6bb84119868e02a81527090fa3a7d2a01cdc64e4e000",
+    "cloud_bundle/src/common.py": "bd5b8f84fdd264261dda0f5f01b5dbdcdeb92abeddd2386c1a0856baa0bca7aa"
+  },
+  "function_ast_sha256": {
+    "ridge_loso": "b0878447c0c0560d1de61e6fa23e698b1a30ad110d77264913ea891cb2fd3fb8",
+    "write_json": "3c5acca6285c2ed412173464e9f6daae676fb3d88e4bbff52a378a348c22b5a6",
+    "supported_interp": "ea673737d40f7e8fc20e05c6a7375b530ec2c3838e60272a734cfb895ff5b9ce",
+    "correlation": "29714f89acb44f602e7f7c32f6cb98049645ba89a84cebea750018606bccbd4e"
+  },
+  "prepare_body_ast_sha256": "0c77fd0c16ad6f022275d2be5d57bd32729532b5bf5486d868644682ec78a306",
+  "ast_hash_encoding": "sha256(ast.dump(node, include_attributes=False).encode()); prepare uses ast.Module(body=body, type_ignores=[])",
+  "adaptations": [
+    "Package-relative imports replace private archive imports; only needed common functions are packaged.",
+    "Preparation CLI parsing becomes prepare(root, verified_root); args.verified_root is renamed verified_root. Computational body is unchanged.",
+    "Read-only default preflight with mandatory bundle, source and output paths; no machine-specific defaults.",
+    "Fresh external output, staged read-only input symlinks, isolated CPU child, enumerated write guard and before/after integrity checks.",
+    "Export inventory records source paths and hashes without copying data; portable physiology manifest contains only relative paths.",
+    "Frozen canonical reference outputs are exported separately from replay outputs and checked before and after execution."
+  ],
+  "scope": {
+    "runs": 399,
+    "verified_feature_archives": 381,
+    "subjects": 30,
+    "films": 14,
+    "windows": 40253,
+    "matched_windows": 37489,
+    "output_files": 389,
+    "ridge_alpha": 1.0,
+    "ridge_fits": 570,
+    "ridge_split": "train29/test1",
+    "fusion_scalers": 30,
+    "fusion_scaler_split": "train28 only",
+    "raw_extraction": false,
+    "raw_trigger_validation": false,
+    "neural_training": false,
+    "gpu": false,
+    "figures": false
+  },
+  "runtime": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2"
+  },
+  "comparison": {
+    "default_atol": 0.0,
+    "default_rtol": 0.0,
+    "accepted_atol_option": 0.0000274,
+    "accepted_rtol_option": 0.0,
+    "exact": ["IDs", "masks", "counts", "shape", "dtype", "schema", "order"],
+    "note": "Numerical agreement is not bitwise identity; per-array exactness remains reported. Existing feature hashes are sealed at export, not claimed to be historical extraction hashes."
+  },
+  "artifact_layout": {
+    "bundle": ["config/protocol.json", "manifests/runs.csv", "manifests/folds.json", "manifests/columns.json", "manifests/window_index.json", "data/windows/run_index.npy", "data/windows/start_tr.npy", "data/runs/*.npz"],
+    "source": ["data/physiology_verified/*.npz", "reports/physio_trigger_validation_all399.json", "sources/Schaefer2018_400Parcels_17Networks_order.txt", "reference/data/physiology/*.npz", "reference/data/windows/physiology.npy", "reference/manifests/physiology_matched_windows.npy", "reference/manifests/physiology_scalers.json", "reference/reports/physiology_preparation.json", "reference/results/physiology_cpu/*.csv", "manifests/physiology_release.json"],
+    "output": ["root/data/physiology/*.npz", "root/data/windows/physiology.npy", "root/manifests/physiology_matched_windows.npy", "root/manifests/physiology_scalers.json", "root/results/physiology_cpu/*.csv", "root/reports/physiology_preparation.json", "preflight.json", "worker.log", "comparisons.jsonl", "integrity_after.json", "summary.json"],
+    "export_inventory_schema": {"group": "physiology", "files": [{"path": "relative/to/physiology/root", "source": "author-side absolute source", "bytes": "integer", "sha256": "hex SHA-256"}]}
+  }
+}

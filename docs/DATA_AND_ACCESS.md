@@ -15,13 +15,24 @@ license, attribution, dataset and atlas redistribution terms, and the exact
 reference tables approved for public distribution. No LICENSE file is supplied
 until a license is selected. Do not copy a license from an unrelated project.
 
-Required large inputs for later pipeline stages will be obtained separately,
-with explicit dataset/atlas versions and checksums. A private machine path is
-not a data-access instruction. The first batch therefore makes no raw-data
-download or end-to-end replication claim.
+Large inputs are not uploaded to this repository or its GitHub releases.
+Authorized collaborators can obtain the versioned inputs separately from the
+authors, following the layout in [REPRODUCE.md](REPRODUCE.md). The input manifest
+records file counts and trusted per-pack manifest checksums. Each pack lists
+per-file SHA256 checksums. These separate inputs contain derived ROI time series, aligned
+ratings, physiological features, held-out predictions, readout coefficients and
+frozen checkpoints. They do not include raw scans, film clips, personal contact
+details or server credentials. Historical path strings in original checkpoint
+metadata are provenance only, never required runtime paths.
+
+The public Emo-FilM repositories are
+[annotations (ds004872)](https://openneuro.org/datasets/ds004872) and
+[imaging and physiology (ds004892)](https://openneuro.org/datasets/ds004892).
+Use the prepared release inputs for the exact corrected analysis reproduced
+here; acquiring a new dataset snapshot is not equivalent to those frozen inputs.
 
 The repository ignores checkpoints, arrays, medical image formats, environment
-files, private keys, local outputs and virtual environments. Ignore rules are
+files, private keys, local outputs and virtual environments from Git. Ignore rules are
 supplemented by an explicit content scan and staged-file review before pushes;
 they are not a substitute for inspecting new files.
 
