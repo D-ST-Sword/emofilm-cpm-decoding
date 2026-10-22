@@ -1,0 +1,3 @@
+* text eol=lf
+reference/** -text
+reference/**/*.csv whitespace=cr-at-eol

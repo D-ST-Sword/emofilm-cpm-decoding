@@ -1,0 +1,30 @@
+name: Verify numerical core and reference results
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - name: Install verification environment
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-verification.txt --extra-index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --no-deps -e .
+      - name: Test numerical behavior and failure cases
+        run: python -m unittest discover -s tests -v
+      - name: Check source provenance and release content
+        run: python -m emofilm_cpm.release_check --root . --staged
+      - name: Recompute frozen reference statistics
+        run: python -m emofilm_cpm.reference --reference-dir reference
