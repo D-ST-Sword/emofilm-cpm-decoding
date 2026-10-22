@@ -30,4 +30,3 @@ class ComponentRouteModel(nn.Module):
         if self.use_skip:
             target = target + self.skip_weight * self.skip_proj(representation)
         return {"target": target, "auxiliary": auxiliary}
-

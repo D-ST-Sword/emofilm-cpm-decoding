@@ -201,4 +201,3 @@
   },
   "review_status": "Independent post-review passed for numerical definitions, splits, scoring, aggregation, Holm families and bounded pilot coverage. Matched aggregation also reproduces the original bootstrap intervals and two-contrast Holm correction from all 120 prior replay folds. User-provided local inputs are required; no data or weights are hosted on GitHub."
 }
-

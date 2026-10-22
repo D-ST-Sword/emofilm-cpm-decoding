@@ -93,4 +93,3 @@ def score(pred, truth, ids, run_index, start_tr, run_films):
                         'valid_correlations':int(np.isfinite(rr).sum()), 'total_correlations':int(rr.size),
                         'constant_prediction_cells':int(np.asarray([q['constant_prediction'] for q in rows])[:,indices].sum())}
     return result, rows, keys, p, y
-
