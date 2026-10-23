@@ -1,48 +1,52 @@
-# Data and access
+# Data and model access
 
-This is a private development repository. No public release, DOI, manuscript
-acceptance, open-source license, or permission to redistribute upstream data
-is implied by its existence.
+## Source datasets
 
-The `reference/` CSVs contain frozen derived model scores. Some include the
-public dataset's pseudonymous subject identifiers so that participant matching
-and paired tests can be checked. They do not contain names, contact details,
-raw MRI, peripheral recordings, rating time series, model weights, or full
-neural prediction arrays. Seeds and film-level summaries are analysis records.
+The original Emo-FilM datasets are available on OpenNeuro:
 
-Before changing the repository to public, the authors should confirm the code
-license, attribution, dataset and atlas redistribution terms, and the exact
-reference tables approved for public distribution. No LICENSE file is supplied
-until a license is selected. Do not copy a license from an unrelated project.
+- [Emotion annotations (ds004872)](https://openneuro.org/datasets/ds004872)
+- [Neuroimaging and physiology (ds004892)](https://openneuro.org/datasets/ds004892)
 
-Large inputs are not uploaded to this repository or its GitHub releases.
-Authorized collaborators can obtain the versioned inputs separately from the
-authors, following the layout in [REPRODUCE.md](REPRODUCE.md). The input manifest
-records file counts and trusted per-pack manifest checksums. Each pack lists
-per-file SHA256 checksums. These separate inputs contain derived ROI time series, aligned
-ratings, physiological features, held-out predictions, readout coefficients and
-frozen checkpoints. They do not include raw scans, film clips, personal contact
-details or server credentials. Historical path strings in original checkpoint
-metadata are provenance only, never required runtime paths.
+The analyses in this repository use derived ROI time series and ratings aligned
+to the film timings for 399 participant-film runs. Downloading the original
+datasets is the starting point for data preparation; the analysis commands
+expect the prepared inputs described below.
 
-The public Emo-FilM repositories are
-[annotations (ds004872)](https://openneuro.org/datasets/ds004872) and
-[imaging and physiology (ds004892)](https://openneuro.org/datasets/ds004892).
-Use the prepared release inputs for the exact corrected analysis reproduced
-here; acquiring a new dataset snapshot is not equivalent to those frozen inputs.
+## Included results
 
-The repository ignores checkpoints, arrays, medical image formats, environment
-files, private keys, local outputs and virtual environments from Git. Ignore rules are
-supplemented by an explicit content scan and staged-file review before pushes;
-they are not a substitute for inspecting new files.
+The CSV files in `reference/` contain model scores and statistical summaries.
+Participant-level tables retain the public dataset's pseudonymous identifiers
+to support matched comparisons. These tables can be used to recompute the
+summary statistics without downloading time series or model weights.
 
-The release gate is `python -m emofilm_cpm.release_check --root . --staged`.
-It requires the complete indexed payload to match the inspected working-tree
-bytes and file modes, and verifies the sealed file inventory. Update the seal
-only after reviewing intentional changes; do not refresh it merely to bypass a
-failed check. The scanner checks a defined set of common patterns, not every
-possible credential format.
+## Inputs for full analysis
 
-Reference files retain their original bytes, including CSV line endings.
-Git attributes disable newline conversion for these files so their recorded
-source checksums remain valid across operating systems.
+Pretrained weights have not yet been uploaded because of their size. Prepared
+ROI time series, aligned ratings, physiological features, prediction arrays,
+and fitted readout coefficients are also stored separately from the repository.
+There is currently no download link for these analysis inputs or weights.
+
+The [reproduction guide](REPRODUCE.md) specifies the directory layout for users
+who already have the required files. `provenance/input_packs.json` records the
+expected file counts, sizes, and manifest checksums for each input group.
+Each group's `artifacts.json` lists individual SHA256 checksums so that inputs
+can be matched to the analysis version. These manifests describe the files;
+they do not contain the data or weights themselves.
+
+The prepared inputs contain derived numerical data and model parameters, not
+raw MRI scans or film clips. Paths recorded in checkpoint metadata document the
+original experiments; the workflows use the directories specified at runtime.
+
+## Repository access and licensing
+
+The repository is currently private. A software license has not yet been
+selected. Code licensing and the redistribution terms for datasets and atlases
+will be specified before public release.
+
+## File integrity
+
+Source and reference-file checksums are recorded in `provenance/`. The
+`release_check` command verifies this inventory. Git preserves the original
+line endings of reference tables so that their checksums remain consistent
+across operating systems. Large data files, weights, and local analysis outputs
+are excluded from version control.

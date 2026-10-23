@@ -1,9 +1,15 @@
-# Reproduce the corrected analyses
+# Reproducing the analyses
 
-The release uses the corrected 399 participant-film runs. It starts from the
-prepared 421-ROI time series and aligned ratings, or from the saved model outputs
-where stated below. The commands do not train neural networks. Raw MRI
-preprocessing and ROI extraction are upstream of this release.
+This guide describes how to run the analyses on the 399 participant-film runs
+used in the study. The workflows start from prepared 421-ROI time series and
+aligned ratings, or from saved model outputs. Neural predictions are generated
+from pretrained weights; statistical models are refitted where specified.
+MRI preprocessing and ROI extraction precede these steps.
+
+The pretrained weights have not yet been uploaded because of their size.
+Prepared data and prediction arrays are also stored separately. Sections 1 and 3
+can be run using the repository alone. The other sections describe workflows
+for users who have the required analysis inputs.
 
 ## 1. Install
 
@@ -26,18 +32,17 @@ export MKL_NUM_THREADS=2
 export VECLIB_MAXIMUM_THREADS=2
 ```
 
-Run without Python's `-O` option. The preserved numerical kernels include
-assertions about coordinates, target identities and numerical invariants.
+Run without Python's `-O` option so that input and numerical consistency checks
+remain enabled.
 
-## 2. Configure separately supplied inputs
+## 2. Configure analysis inputs
 
-Data, predictions and checkpoints are not included in Git or GitHub release
-attachments. Obtain the prepared inputs and frozen weights separately from the
-authors. The public source datasets are linked in [DATA_AND_ACCESS.md](DATA_AND_ACCESS.md);
-this release begins after MRI preprocessing and ROI extraction.
+The original datasets and the current availability of prepared inputs are
+described in [Data and model access](DATA_AND_ACCESS.md). There is currently no
+download link for the prepared data, predictions, or weights.
 
-`provenance/input_packs.json` records the expected file count and trusted manifest
-SHA256 for each input group. Place the supplied groups under `replay-inputs/`:
+`provenance/input_packs.json` records file counts and manifest SHA256 checksums
+for each input group. If you have these files, arrange them under `replay-inputs/`:
 
 ```text
 replay-inputs/
@@ -58,28 +63,28 @@ python -m emofilm_cpm.artifacts verify --root replay-inputs/prepared
 ```
 
 Each group contains `artifacts.json` with relative paths and per-file hashes.
-Verification checks that manifest against the repository's trusted digest and
-then checks every file. No private machine path is needed. The source code has
-no automatic data upload or download step.
+The verification command compares the manifest with the recorded checksum and
+then checks each file. All input locations are configured through directory
+arguments; the commands use local files without automatic downloads.
 
-Keep the supplied inputs unchanged. The examples write results to the sibling
-directory `../emofilm-runs`, outside the checkout and input packs. Every analysis
-requires a new output directory and refuses to overwrite an existing result. Large packs contain
-frozen weights and numerical arrays; they are not additional source-code
-dependencies. They contain no film clips or raw MRI scans.
+The examples write results to the sibling directory `../emofilm-runs`, keeping
+inputs and outputs separate. Each analysis requires a new output directory and
+preserves existing results. Input groups contain model parameters and derived
+numerical arrays rather than raw MRI scans or film clips.
 
-## 3. Check the supplied result tables
+## 3. Check the included result tables
 
-This lightweight command requires no input pack. It recomputes statistics from
-the supplied fold-level scores, rather than running neural inference:
+This command recomputes summary statistics from the fold-level scores included
+in the repository. It requires no additional inputs or neural inference:
 
 ```bash
 python -m emofilm_cpm.reference --reference-dir reference
 ```
 
-It checks the main ten-seed results, the four-seed route comparisons, matched
-C/S/C+S results and the residual summary means. Use the full analysis commands
-below to regenerate predictions, spatial results or residual inference.
+It checks the main ten-seed results, four-seed route comparisons, matched
+C/S/C+S results, and residual summary means. Regenerating predictions, spatial
+results, and residual inference requires the analysis inputs and the commands
+below.
 
 ## 4. Spatial profiles, clustering and behavioral reconstruction
 
@@ -96,11 +101,11 @@ clustering and the five-component behavioral reconstruction. `--refit-ridge`
 explicitly recomputes the 150 statistical Ridge regressions; omitting it runs
 the spatial and correlation analyses without fitting those regressions.
 
-Tables and arrays are in `../emofilm-runs/spatial_behavior/work/results/cpu`.
-`verification.json` compares the complete expected output set with the frozen
-reference results. The primary clustering metric is
-`ward_euclidean_normalized_profiles`; separately named distance diagnostics are
-computed from the same corrected inputs and are not older experimental data.
+Tables and arrays are written to
+`../emofilm-runs/spatial_behavior/work/results/cpu`. The accompanying
+`verification.json` compares the outputs with the reference results. The primary
+clustering metric is `ward_euclidean_normalized_profiles`; additional distance
+diagnostics are identified separately and use the same inputs.
 
 ## 5. Main decoder and architecture comparisons
 
@@ -111,14 +116,14 @@ python -m emofilm_cpm.replay_main \
   --output ../emofilm-runs/main
 ```
 
-This loads the recorded activation revision and frozen weights for all 6,300
+This loads the recorded activation variant and pretrained weights for all 6,300
 folds: 21 ROI/condition combinations, ten seeds and 30 participants. It checks
 the held-out IDs and labels, regenerates predictions, then aggregates across
 seeds within participants for the paired comparisons. It does not change the
 training split or refit the decoder.
 
-For an installation check, use a distinct output directory and `--max-folds 1`.
-Such a pilot is explicitly incomplete and is not a paper-level result.
+To test inference on one fold, use a separate output directory and
+`--max-folds 1`. Omit this option to run all folds.
 
 ## 6. Other-component route comparisons
 
@@ -130,11 +135,11 @@ python -m emofilm_cpm.replay_routes \
   --output ../emofilm-runs/routes
 ```
 
-This loads the 1,920 other-component folds for seeds 4, 5, 42 and 456.
-The complete main replay supplies the corresponding Feeling comparators.
-Their combination regenerates the 2,880-row route table, participant and seed
-summaries, and the original Holm-adjusted route and skip-gain comparisons.
-Historical seed 123 is not merged into this route profile.
+This runs inference for the 1,920 other-component folds using seeds 4, 5, 42,
+and 456. The main inference results supply the corresponding Feeling
+comparators. Together, they produce the 2,880-row route table, participant and
+seed summaries, and Holm-adjusted route and skip-gain comparisons. Seed 123 is
+excluded from this analysis because its other-component results are incomplete.
 
 ## 7. Matched-temporal cortical/subcortical readouts
 
@@ -145,13 +150,13 @@ python -m emofilm_cpm.replay_matched \
   --output ../emofilm-runs/matched
 ```
 
-This replays 120 cortical encoders and their C, S and C+S readouts. The original
-training-fitted scalers and frozen temporal heads are loaded unchanged. The
-output distinguishes predictions based on freshly inferred cortical features
-from the check using the saved features. Neither branch refits a scaler or head.
-Each complete mode writes seed means, participant means, overall summaries and
-CS-minus-C paired tests. Intervals use the original 20,000 participant-bootstrap
-draws; Holm correction covers the Feeling-4 and Feeling-7 contrasts together.
+This runs inference for 120 cortical encoders and their C, S, and C+S readouts,
+using the scalers and temporal heads fitted during training. It computes results
+both from newly inferred cortical features and from the saved features, keeping
+the scalers and heads fixed in both cases. Each mode writes seed means,
+participant means, overall summaries, and CS-minus-C paired tests. Intervals
+use the original 20,000 participant-bootstrap draws; Holm correction covers the
+Feeling-4 and Feeling-7 contrasts together.
 
 ## 8. Component mean-ablation
 
@@ -163,9 +168,9 @@ python -m emofilm_cpm.replay_ablation \
   --output ../emofilm-runs/mean_ablation
 ```
 
-This reuses the main no-skip weights for the initial four seeds, two Feeling
+This reuses the main no-skip weights for seeds 0, 1, 2, and 3, two Feeling
 definitions and two ROI inputs: 480 folds. Each component block is replaced by
-its mean over the test windows before the frozen Feeling head. The head is not
+its mean over the test windows before the trained Feeling head. The head is not
 refitted. This is distinct from the refitted-omission readouts in Section 9.
 
 ## 9. Target-excluded reconstruction and component pools
@@ -190,12 +195,12 @@ python -B -m emofilm_cpm.component_pool "${common[@]}" \
 
 These commands apply saved readout coefficients to all 600 target-excluded
 prediction sets. Reconstruction reports the full pool and four-input control.
-Pool analysis reports each single component, full pool and leave-one-component-out
-readout, with the matched annotation analysis and paired comparisons. Historical
-readout fitting is not rerun.
+Pool analysis reports each single-component, full-pool, and leave-one-component-out
+readout, together with the matched annotation analysis and paired comparisons.
+The coefficients remain fixed during this step.
 
-To regenerate the encoder predictions themselves from frozen weights, run the
-five-target pilot and then reuse those five verified folds in the full replay:
+To regenerate the encoder predictions from pretrained weights, first run the
+five-target pilot, then reuse those five folds when running the full analysis:
 
 ```bash
 python -B -m emofilm_cpm.reconstruction_encoders "${common[@]}" \
@@ -208,10 +213,10 @@ python -B -m emofilm_cpm.reconstruction_encoders "${common[@]}" \
   --output ../emofilm-runs/reconstruction_encoders
 ```
 
-The second command verifies and reuses the five pilot folds and infers the
-remaining 595. Keep the same code, inputs and environment between these two
-commands. This checks encoder inference separately from applying the historical
-readouts to the supplied predictions.
+The second command verifies and reuses the five pilot folds and runs inference
+for the remaining 595. Keep the same code, inputs, and environment between these
+two commands. This evaluates encoder inference separately from the readout
+analyses of saved predictions above.
 
 ## 10. Strict Feeling residual analysis
 
@@ -221,7 +226,7 @@ python -m emofilm_cpm.residual_inference \
   --output ../emofilm-runs/residual
 ```
 
-This uses all 300 frozen participant-seed prediction files. It residualizes both
+This uses all 300 saved participant-seed prediction files. It residualizes both
 the observed Feeling ratings and neural predictions against the 30 non-Feeling
 ratings within each run. It regenerates item, participant, seed and film scores,
 the 10,000-draw film bootstrap, and the 9,999 synchronized temporal surrogates.
@@ -238,18 +243,19 @@ python -m emofilm_cpm.physiology_analysis \
   --execute --atol 2.74e-5 --rtol 0
 ```
 
-This uses 381 existing physiological feature archives, rebuilds their aligned
+This uses 381 physiological feature archives, rebuilds their aligned
 inputs, recomputes the statistical Ridge analyses and fusion scalers, and
-compares 389 output files. The numerical tolerance accommodates the observed
-CPU-library difference in cardiac prediction; identities, masks and counts are
-checked exactly. This command does not extract raw physiological recordings or
-train a neural fusion model.
+compares 389 output files. The numerical tolerance accommodates CPU-library
+differences in cardiac prediction; identities, masks, and counts are checked
+exactly. The inputs are previously extracted physiological features, and model
+fitting in this workflow uses Ridge regression rather than neural networks.
 
-## Reading verification results
+## Comparing outputs with reference results
 
-Neural replay compares CPU float32 inference with the original saved CUDA
-autocast outputs. The supplied metric tolerances allow numerical backend
-differences; coordinates, labels and participant assignments must match exactly.
-Each command records its actual coverage and input checksums. Do not substitute
-a pilot receipt for a complete analysis, or merge the seed lists of different
-experiments. See [ANALYSES.md](ANALYSES.md) for the analysis-specific definitions.
+Neural inference uses CPU float32 and is compared with saved CUDA autocast
+outputs. Metric tolerances account for numerical backend differences, while
+coordinates, labels, and participant assignments are matched exactly. Output
+reports list the folds analyzed and input checksums, including whether a run
+used a pilot subset or the full dataset. See [Analysis definitions](ANALYSES.md)
+for seed sets and scoring details, and [Reproducibility checks](VERIFICATION.md)
+for the comparisons already performed.

@@ -18,28 +18,28 @@
     },
     {
       "path": "README.md",
-      "bytes": 4340,
-      "sha256": "3fd473b1c3d336bba063d6fb8738b7d94b81c1107076f44a53fe434595225aff"
+      "bytes": 4329,
+      "sha256": "00b0ab66db709ca0e909151f26758a0c9ca3848f22f19f42fc2402c411b5700a"
     },
     {
       "path": "docs/ANALYSES.md",
-      "bytes": 8992,
-      "sha256": "f8326f4092b66d14254d86a15524b4f8871a56e84be3954ef8cede5218b7430c"
+      "bytes": 8447,
+      "sha256": "cf0d936047ed45571aecedc344f79e752b6aca54f3641b10b57db5fa33b435a0"
     },
     {
       "path": "docs/DATA_AND_ACCESS.md",
-      "bytes": 2863,
-      "sha256": "5fe269581e478dcc1f9ce27f261f029a49327ff88e1e0ee930e7b27e106f0db6"
+      "bytes": 2465,
+      "sha256": "ef89d9df6986e4e9d71752caadfd228673b8e9932dd07475eed1b20c84f10864"
     },
     {
       "path": "docs/REPRODUCE.md",
-      "bytes": 10568,
-      "sha256": "e7eac1d9f7d3fc596f39eba0b2f8e7a9530bd525a661827f41e91653707b9606"
+      "bytes": 10721,
+      "sha256": "32b8e703f787349e14b1c396d154efd2228d3c42f8d88b122a9382d747fb6afd"
     },
     {
       "path": "docs/VERIFICATION.md",
-      "bytes": 4617,
-      "sha256": "f55cea64248d05e85a478f6047b129413027df2047d6ed72c077d6b1bc2352ec"
+      "bytes": 4684,
+      "sha256": "d9c7f54fc35cd1761cbc761c31585efb24cac57a5bf29353a7206b28930da438"
     },
     {
       "path": "provenance/cpu_residual_pipeline.json",

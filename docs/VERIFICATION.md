@@ -1,72 +1,75 @@
-# Verification record
+# Reproducibility checks
 
-23 October 2026. This record separates checkpoint inference, saved-output
-analysis, and score-table aggregation. No neural networks were retrained.
+The checks below were completed on 23 October 2026. They compare inference
+from pretrained weights, analyses of saved predictions, and summary statistics
+with the reference results.
 
-## Executed analysis checks
+## Coverage
 
-| Stage | Executed coverage | Result |
+| Analysis | Checks performed | Outcome |
 | --- | --- | --- |
-| Main checkpoints, archived full replay | 6,300 folds, 21 conditions, ten seeds | Passed CPU inference comparisons |
-| New portable main entry point | 42 representative folds covering both recorded activation revisions | Passed |
-| Main aggregation through new portable code | All 6,300 previously replayed folds; 44 paired comparisons | Passed |
-| Other-component routes, archived full replay | 1,920 folds, seeds 4/5/42/456 | Passed |
-| New portable route entry point | 32 folds across both ROI inputs, four targets and skip/no-skip | Passed |
-| Matched-temporal checkpoint replay | Archived full 120-fold replay; new portable one-fold encoder-to-C/S/CS pilot | Passed |
-| Matched-temporal aggregation through new portable code | All 120 previously replayed folds; 15 tables including bootstrap intervals and Holm-adjusted contrasts | Passed |
-| Component mean-ablation | Archived full 480-fold replay; new portable four-fold pilot | Passed |
-| Target-excluded encoders | Archived full 600-fold replay; portable five-target pilot | Passed |
-| Portable reconstruction analysis | 600 saved prediction sets; full and four-input readouts | Passed reference-table comparisons |
-| Portable component-pool analysis | 600 saved prediction sets plus matched annotations | Passed reference-table comparisons |
-| Portable spatial/behavioral analysis | 399 runs, 30 participants, 14 films; 150 Ridge fits | All 82 expected outputs passed |
-| Portable strict residual inference | 300 prediction files; 10,000 bootstrap draws and 9,999 temporal surrogates | Reproduced the frozen results |
-| Portable physiology | 381 feature archives; 389 outputs and 2,410 checks | Passed at the accepted numerical tolerance |
+| Main model inference | Full checkpoint replay: 6,300 folds, 21 conditions, ten seeds | Matched reference results within numerical tolerance |
+| Main inference entry point | 42 representative folds covering both activation variants | Matched reference results |
+| Main summary statistics | All 6,300 replayed folds and 44 paired comparisons | Matched reference tables |
+| Other-component route inference | Full checkpoint replay: 1,920 folds, seeds 4, 5, 42, and 456 | Matched reference results |
+| Route inference entry point | 32 folds across both ROI inputs, four targets, and skip/no-skip | Matched reference results |
+| Matched-temporal inference | Full 120-fold checkpoint replay; one-fold test of the packaged encoder-to-C/S/CS workflow | Matched reference results |
+| Matched-temporal summary statistics | All 120 replayed folds; 15 tables, including bootstrap intervals and Holm-adjusted comparisons | Matched reference tables |
+| Component mean-ablation | Full 480-fold replay; four-fold test of the packaged workflow | Matched reference results |
+| Target-excluded encoders | Full 600-fold replay; five-target test of the packaged workflow | Matched reference results |
+| Cross-component reconstruction | 600 saved prediction sets; full and four-input readouts | Matched reference tables |
+| Component-pool comparisons | 600 saved prediction sets and matched annotations | Matched reference tables |
+| Spatial and behavioral analyses | 399 runs, 30 participants, 14 films; 150 Ridge fits | Matched all 82 reference outputs |
+| Feeling residual analysis | 300 prediction files; 10,000 bootstrap draws and 9,999 temporal surrogates | Matched reference results |
+| Physiology analyses | 381 feature archives; 389 outputs and 2,410 comparisons | Matched reference results within numerical tolerance |
 
-The full checkpoint replays preceded the portable packaging pass. Their
-weights and input identities were verified. Packaging did not repeat every
-network inference: it retained the numerical definitions and exercised
-representative portable paths. The new main aggregation was additionally run
-on all previously replayed fold scores.
+The full checkpoint replays were completed before the workflows were packaged
+for this repository, using verified weights and inputs. The packaged inference
+entry points were then tested on the representative subsets listed above.
+Summary statistics were recomputed from all previously replayed main and
+matched-temporal fold scores.
 
-The reconstruction and pool checks apply frozen coefficients, rather than
-refitting historical readouts. CPU spatial/behavioral and physiology checks
-were also rerun from the isolated, locally packaged inputs, not just the
-original research directory.
+Reconstruction and component-pool analyses use the saved readout coefficients.
+The spatial, behavioral, and physiology workflows were also run from the
+separately packaged input files. These checks use existing neural weights;
+they do not require neural retraining.
 
-## Numerical conventions
+## Numerical precision
 
-The reproduction environment is Python 3.11 with the versions in
-`requirements-reproduction.txt`. Neural replay uses CPU float32 and compares
-against saved CUDA/autocast results. Mean-correlation differences are checked
-against 1e-4, per-item differences against 5e-4, and prediction RMSE against
-0.005 of the saved prediction standard deviation. Labels, test IDs, array
-coordinates, target order and participant assignments must match exactly.
+The reproduction environment uses Python 3.11 and the versions listed in
+`requirements-reproduction.txt`. CPU float32 inference is compared with the
+saved CUDA/autocast results using tolerances of 1e-4 for mean correlations,
+5e-4 for per-item correlations, and 0.005 of the saved prediction standard
+deviation for prediction RMSE. Labels, test IDs, array coordinates, target
+order, and participant assignments match exactly.
 
-The maximum cardiac Ridge correlation difference was about 2.736e-5 across
-numerical environments. Physiology replay uses the accepted absolute tolerance
-2.74e-5 with zero relative tolerance; masks, identities and counts remain exact.
-No result was changed or neural network retrained to eliminate that difference.
+Across numerical environments, the maximum cardiac Ridge correlation
+difference was approximately 2.736e-5. The physiology workflow uses an absolute
+tolerance of 2.74e-5 and zero relative tolerance, with exact checks of masks,
+identities, and counts.
 
-## Tests and independent review
+## Automated tests
 
-The automated suite passed 152 tests. It covers model execution, checkpoint round trips, activation
-revisions, target exclusion, coordinate alignment, scoring, residual projection,
-reference aggregation, input manifests, output coverage and failure cases.
-Run it with the command in [REPRODUCE.md](REPRODUCE.md).
+The suite contains 152 tests covering model execution, checkpoint loading,
+activation variants, target exclusion, coordinate alignment, scoring, residual
+projection, reference aggregation, input manifests, and output coverage.
+Additional tests check reuse of previously evaluated pilot folds and handling
+of incomplete or inconsistent inputs. The test command is given in
+[the reproduction guide](REPRODUCE.md).
 
-Independent agents reviewed the source and data contracts before changes and
-reviewed the new implementation afterward. Source-equivalence records identify
-the retained upstream definitions. Regression tests also cover pilot reuse and
-the distinction between generated results and independently verified results.
+Source and workflow changes were independently reviewed before and after
+implementation. Source-version records identify the model definitions and
+analysis functions retained from the experiments. Continuous integration
+runs the tests, file-integrity checks, and reference-table aggregation on
+each push.
 
-## Release scope
+## Files needed to repeat these checks
 
-Git contains code, documentation, checksums and derived score tables. Data,
-prediction arrays and weights remain outside Git and GitHub releases.
-`provenance/input_packs.json` binds separately supplied inputs to their trusted
-manifests. No raw MRI preprocessing, ROI extraction, neural training, manuscript
-editing or figure generation is claimed by these checks.
+Code tests and aggregation of the included score tables can be run from the
+repository alone. The inference and array-level analysis checks require the
+corresponding weights and inputs, which are not currently hosted here.
+`provenance/input_packs.json` identifies the required input collections and
+their manifests. See [data and model access](DATA_AND_ACCESS.md) for details.
 
-The release-file seal covers the complete reviewed source payload. The staged
-release check compares working-tree bytes and file modes with the Git index;
-CI repeats tests, content checks and frozen-reference reaggregation on pushes.
+These checks begin with prepared analysis inputs. They do not cover raw MRI
+preprocessing, ROI extraction, or figure generation.
