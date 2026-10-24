@@ -20,6 +20,10 @@ class ReleaseTests(unittest.TestCase):
         (root / 'fixture.txt').write_text(text)
         record = dict(path='fixture.txt', sha256=hashlib.sha256(text.encode()).hexdigest())
         (root / 'provenance/sources.json').write_text(json.dumps({'files': [record]}))
+        (root / 'src/emofilm_cpm').mkdir(parents=True)
+        registry = json.dumps({'version': 1, 'groups': {}})
+        (root / 'provenance/input_packs.json').write_text(registry)
+        (root / 'src/emofilm_cpm/input_packs.json').write_text(registry)
         index = {}
 
         def git(command, **kwargs):
@@ -60,7 +64,7 @@ class ReleaseTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
             self.fixture(root)
-            self.assertEqual(len(inspect(root)), 2)
+            self.assertEqual(len(inspect(root)), 4)
             (root / 'fixture.txt').write_text('changed')
             with self.assertRaisesRegex(ValueError, 'hash mismatch'):
                 inspect(root)
@@ -122,7 +126,7 @@ class ReleaseTests(unittest.TestCase):
             (root / 'fixture.txt').write_text('safe text')
             record = dict(path='fixture.txt', sha256=hashlib.sha256(b'safe text').hexdigest())
             (root / 'provenance/sources.json').write_text(json.dumps({'files': [record]}))
-            self.assertEqual(len(inspect(root)), 2)
+            self.assertEqual(len(inspect(root)), 4)
             with self.assertRaisesRegex(ValueError, 'Index/worktree content mismatch') as raised:
                 inspect(root, staged=True)
             self.assertNotIn(value, str(raised.exception))
@@ -133,7 +137,7 @@ class ReleaseTests(unittest.TestCase):
             index = self.fixture(root)
             self.snapshot_index(root, index)
             (root / 'new.txt').write_text('review me')
-            self.assertEqual(len(inspect(root)), 3)
+            self.assertEqual(len(inspect(root)), 5)
             with self.assertRaisesRegex(ValueError, 'Untracked release payload'):
                 inspect(root, staged=True)
 
@@ -178,7 +182,7 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Index/worktree mode mismatch'):
                 inspect(root, staged=True)
             self.snapshot_index(root, index)
-            self.assertEqual(len(inspect(root, staged=True)), 2)
+            self.assertEqual(len(inspect(root, staged=True)), 4)
 
     def test_both_git_object_formats_supported(self):
         for algorithm in ('sha1', 'sha256'):
@@ -186,7 +190,24 @@ class ReleaseTests(unittest.TestCase):
                 root = Path(name)
                 index = self.fixture(root)
                 self.snapshot_index(root, index, algorithm)
-                self.assertEqual(len(inspect(root, staged=True)), 2)
+                self.assertEqual(len(inspect(root, staged=True)), 4)
+
+    def test_packaged_registry_must_match_documented_registry(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            self.fixture(root)
+            (root / 'src/emofilm_cpm/input_packs.json').write_text(
+                json.dumps({'version': 2, 'groups': {}}))
+            with self.assertRaisesRegex(ValueError, 'registry'):
+                inspect(root)
+
+    def test_missing_packaged_registry_rejected(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            self.fixture(root)
+            (root / 'src/emofilm_cpm/input_packs.json').unlink()
+            with self.assertRaises(FileNotFoundError):
+                inspect(root)
 
     def test_staged_private_bytes_rejected_when_worktree_matches(self):
         with tempfile.TemporaryDirectory() as name:

@@ -19,6 +19,7 @@ from emofilm_cpm import replay_matched as matched
 from emofilm_cpm import replay_ablation as ablation
 from emofilm_cpm import _matched_definitions as matched_defs
 from emofilm_cpm._route_definitions import ComponentRouteModel
+from release_fixtures import publish_fixture
 
 ROOT = Path(__file__).resolve().parents[1]
 ANCHOR = Path(Path.cwd().anchor)
@@ -84,9 +85,9 @@ class NeuralReplayTests(unittest.TestCase):
             folder.mkdir(parents=True)
             (folder / 'complete.json').write_text('{}')
             (folder / 'best_model.pt').write_bytes(b'valid-size')
-            files = {str(p.relative_to(root)): dict(bytes=p.stat().st_size, sha256=main.digest(p)) for p in folder.iterdir()}
-            (root / 'inventory.json').write_text(json.dumps(dict(schema_version=1, stage='main', files=files)))
-            pack = main.ArtifactPack(root, root / 'inventory.json', stage='main')
+            registry = publish_fixture(root, 'main')
+            with patch('emofilm_cpm.artifacts.published_groups', return_value=registry):
+                pack = main.ArtifactPack(root, stage='main')
             (folder / 'best_model.pt').write_bytes(b'wrong-size')
             with patch('emofilm_cpm.models.load_checkpoint') as loader:
                 with self.assertRaisesRegex(ValueError, 'SHA mismatch'):

@@ -2,6 +2,7 @@
 import argparse
 import gzip
 import hashlib
+from importlib.resources import files as resource_files
 import json
 from pathlib import Path, PurePosixPath
 import shutil
@@ -61,23 +62,56 @@ def verify(root, records):
     return len(seen)
 
 
-def verify_tree(root, *, manifest_sha256=None):
+def published_groups():
+    """Read the release registry shipped with both source and wheel installs."""
+    try:
+        record = json.loads(resource_files('emofilm_cpm').joinpath('input_packs.json').read_text())
+        groups = record['groups']
+        if record['version'] != 1 or not isinstance(groups, dict) or not groups:
+            raise ValueError('Invalid release registry')
+        for group, row in groups.items():
+            relative_name(group)
+            sha = row['manifest_sha256']
+            if ('/' in group or not isinstance(sha, str) or len(sha) != 64
+                    or any(c not in '0123456789abcdef' for c in sha)
+                    or type(row['files']) is not int or row['files'] < 1
+                    or type(row['uncompressed_bytes']) is not int or row['uncompressed_bytes'] < 0):
+                raise ValueError('Invalid release registry entry')
+        return groups
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise ValueError('Published input registry is unavailable or invalid') from exc
+
+
+def read_manifest(root, *, manifest_path=None, manifest_sha256=None, group=None):
+    """Authenticate a manifest against the installed release before using it."""
     root = Path(root).resolve()
-    path = root / 'artifacts.json'
+    groups = published_groups()
+    path = Path(manifest_path) if manifest_path is not None else root / 'artifacts.json'
+    if not path.is_file():
+        raise ValueError('Missing published input manifest')
     raw = path.read_bytes()
     record = json.loads(raw)
-    published = Path(__file__).resolve().parents[2] / 'provenance/input_packs.json'
-    if published.is_file():
-        groups = json.loads(published.read_text())['groups']
-        if record.get('group') in groups:
-            expected = groups[record['group']]['manifest_sha256']
-            if manifest_sha256 is not None and manifest_sha256 != expected:
-                raise ValueError('Conflicting published artifact digest')
-            manifest_sha256 = expected
-        elif manifest_sha256 is None:
-            raise ValueError('Unknown input pack; supply a trusted manifest digest')
-    if manifest_sha256 is not None and hashlib.sha256(raw).hexdigest() != manifest_sha256:
-        raise ValueError('Artifact manifest differs from the trusted release')
+    if not isinstance(record, dict) or record.get('version') != 1 or not isinstance(record.get('files'), list):
+        raise ValueError('Require a published version-1 artifact manifest')
+    actual_group = record.get('group')
+    if not isinstance(actual_group, str) or actual_group not in groups:
+        raise ValueError('Unknown published input group')
+    if group is not None and actual_group != group:
+        raise ValueError('Input group differs from the required release group')
+    expected = groups[actual_group]
+    if manifest_sha256 is not None and manifest_sha256 != expected['manifest_sha256']:
+        raise ValueError('Conflicting published artifact digest')
+    if hashlib.sha256(raw).hexdigest() != expected['manifest_sha256']:
+        raise ValueError('Artifact manifest differs from the published release')
+    if (len(record['files']) != expected['files']
+            or sum(row['bytes'] for row in record['files']) != expected['uncompressed_bytes']):
+        raise ValueError('Artifact counts differ from the published release')
+    return record
+
+
+def verify_tree(root, *, manifest_path=None, manifest_sha256=None, group=None):
+    record = read_manifest(root, manifest_path=manifest_path,
+                           manifest_sha256=manifest_sha256, group=group)
     verify(root, record['files'])
     return record
 

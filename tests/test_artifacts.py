@@ -4,9 +4,11 @@ from pathlib import Path
 import tarfile
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from emofilm_cpm.artifacts import checked_path, digest, new_output, pack, relative_name, unpack, verify, verify_tree
 from emofilm_cpm.cpu_analyses import compare_json
+from release_fixtures import publish_fixture
 
 
 class ArtifactTests(unittest.TestCase):
@@ -55,12 +57,16 @@ class ArtifactTests(unittest.TestCase):
             row = dict(path='x', bytes=3, sha256=digest(root / 'x'))
             manifest.write_text(json.dumps(dict(version=1, group='test', files=[row])))
             trusted = digest(manifest)
-            verify_tree(root, manifest_sha256=trusted)
-            (root / 'x').write_text('two')
-            row['sha256'] = digest(root / 'x')
-            manifest.write_text(json.dumps(dict(version=1, group='test', files=[row])))
-            with self.assertRaises(ValueError):
+            registry = {'test': dict(files=1, uncompressed_bytes=3, manifest_sha256=trusted)}
+            with patch('emofilm_cpm.artifacts.published_groups', return_value=registry):
                 verify_tree(root, manifest_sha256=trusted)
+                (root / 'x').write_text('two')
+                row['sha256'] = digest(root / 'x')
+                manifest.write_text(json.dumps(dict(version=1, group='test', files=[row])))
+                with self.assertRaises(ValueError):
+                    verify_tree(root, manifest_sha256=trusted)
+                with self.assertRaises(ValueError):
+                    verify_tree(root, manifest_sha256=digest(manifest))
 
     def test_pack_extract_roundtrip(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -74,7 +80,9 @@ class ArtifactTests(unittest.TestCase):
             target = root / 'extracted'
             target.mkdir()
             unpack(root / 'archives' / report['assets'][0]['name'], target)
-            verify_tree(target / 'test', manifest_sha256=report['manifest_sha256'])
+            registry = {'test': {k: report[k] for k in ('files', 'uncompressed_bytes', 'manifest_sha256')}}
+            with patch('emofilm_cpm.artifacts.published_groups', return_value=registry):
+                verify_tree(target / 'test', manifest_sha256=report['manifest_sha256'])
             self.assertEqual(digest(target / 'test/artifacts.json'), report['manifest_sha256'])
             with self.assertRaises(FileExistsError):
                 pack(inventory, root / 'archives', 'test')

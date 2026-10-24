@@ -41,19 +41,33 @@ def mapping(target, pool=False):
 pool_variants = pool.variants
 
 
+def fixture_registry(packs):
+    """Seal synthetic packs with exactly one registered manifest per group."""
+    registry = {}
+    for group, root in packs.items():
+        manifest = root / "artifacts.json"
+        files = [dict(path=path.relative_to(root).as_posix(), bytes=path.stat().st_size, sha256=io.sha(path))
+                 for path in sorted(root.rglob("*")) if path.is_file() and path != manifest]
+        io.save_json(manifest, dict(version=1, group=group, files=files))
+        registry[group] = dict(manifest_sha256=io.sha(manifest), files=len(files),
+                               uncompressed_bytes=sum(entry["bytes"] for entry in files))
+    return registry
+
+
 def pilot_fixture(root):
-    roots = {name: root / name for name in ("bundle", "source", "pool", "weights")}
+    roots = dict(bundle=root / "prepared",
+                 **{name: root / "reconstruction" / name for name in ("source", "pool", "weights")})
     for path in roots.values():
-        path.mkdir()
+        path.mkdir(parents=True)
     pilot = root / "pilot"
     pilot.mkdir()
-    sources = io.Sources(roots)
+    inputs = []
 
     def source(name, rel):
         path = roots[name] / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes((name + "/" + rel).encode())
-        sources.add(name, rel)
+        inputs.append((name, rel))
         return io.sha(path)
 
     source("source", "preflight.json")
@@ -75,8 +89,13 @@ def pilot_fixture(root):
                             checkpoint_sha256=row["original"]["checkpoint_sha256"], passed=True,
                             execution="inferred", artifact_directory="folds/" + rel,
                             output_sha256={name: "0" * 64 for name in encoders.PILOT_OUTPUTS}))
+    registry = fixture_registry(dict(prepared=roots["bundle"], reconstruction=root / "reconstruction"))
+    with patch("emofilm_cpm.artifacts.published_groups", return_value=registry):
+        sources = io.Sources(roots)
+        for name, rel in inputs:
+            sources.add(name, rel)
     fixture = SimpleNamespace(
-        args=SimpleNamespace(pilot_report=pilot / "replay_status.json"), roots=roots,
+        args=SimpleNamespace(pilot_report=pilot / "replay_status.json"), roots=roots, registry=registry,
         plan=SimpleNamespace(rows=rows, pre=dict(input_cache_sha256=cache)), inventory=sources.inventory(),
         report=dict(status="PILOT_PASS", mode="pilot", encoder_contract={"test": 1}, inventory_folds=600,
                     selected_folds=5, folds_processed=5, folds_inferred=5, folds_reused=0, changed_sources=[],
@@ -99,9 +118,10 @@ def seal_pilot_fixture(fixture):
 
 
 def reuse_fixture(fixture):
-    sources = io.Sources(fixture.roots)
-    sources.add("source", "preflight.json")
-    with patch.object(encoders, "contract", return_value={"test": 1}):
+    with patch("emofilm_cpm.artifacts.published_groups", return_value=fixture.registry), \
+            patch.object(encoders, "contract", return_value={"test": 1}):
+        sources = io.Sources(fixture.roots)
+        sources.add("source", "preflight.json")
         return encoders.reuse_pilot(fixture.args, sources, fixture.plan)
 
 
@@ -121,60 +141,178 @@ class ReconstructionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d) / "source"
             root.mkdir()
+            (root / "x").write_bytes(b"x")
+            registry = fixture_registry(dict(reconstruction=root))
+            with patch("emofilm_cpm.artifacts.published_groups", return_value=registry):
+                sources = io.Sources({"source": root})
             outside = Path(d) / "outside"
             outside.write_bytes(b"outside")
             (root / "link").symlink_to(outside)
-            with self.assertRaises(ValueError):
-                io.Sources({"source": root}).add("source", "link")
+            with self.assertRaisesRegex(ValueError, "escapes its root"):
+                sources.add("source", "link")
 
     def test_trusted_sha_and_change_detection(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             (root / "x").write_bytes(b"x")
-            sources = io.Sources({"source": root})
-            with self.assertRaises(ValueError):
+            registry = fixture_registry(dict(reconstruction=root))
+            with patch("emofilm_cpm.artifacts.published_groups", return_value=registry):
+                sources = io.Sources({"source": root})
+            with self.assertRaisesRegex(ValueError, "SHA mismatch"):
                 sources.add("source", "x", "0"*64)
             sources.add("source", "x", hashlib.sha256(b"x").hexdigest())
+            self.assertEqual(sources.changed(), [])
             (root / "x").write_bytes(b"changed")
             self.assertEqual(sources.changed(), ["source/x"])
+            with self.assertRaisesRegex(ValueError, "Artifact manifest mismatch"):
+                sources.add("source", "x", io.sha(root / "x"))
 
     def test_parent_artifact_manifest(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            (root / "source").mkdir()
-            (root / "source/x").write_bytes(b"x")
-            entry = dict(path="source/x", bytes=1, sha256=hashlib.sha256(b"x").hexdigest())
-            io.save_json(root / "artifacts.json", dict(version=1, group="test", files=[entry]))
-            sources = io.Sources({"source": root / "source"}, root / "artifacts.json", io.sha(root / "artifacts.json"))
-            sources.add("source", "x")
+            roots = {name: root / name for name in ("source", "pool", "weights")}
+            for directory in roots.values():
+                directory.mkdir()
+                (directory / "x").write_bytes(b"x")
+            registry = fixture_registry(dict(reconstruction=root))
+            manifest = root / "artifacts.json"
+            with patch("emofilm_cpm.artifacts.published_groups", return_value=registry):
+                for explicit in (False, True):
+                    with self.subTest(explicit=explicit):
+                        sources = io.Sources(roots, manifest if explicit else None,
+                                             io.sha(manifest) if explicit else None)
+                        self.assertEqual(sources.manifest_roots, set(roots))
+                        for name in roots:
+                            sources.add(name, "x")
             (root / "source/y").write_bytes(b"y")
-            with self.assertRaises(ValueError):
+            with self.assertRaisesRegex(ValueError, "Artifact manifest mismatch"):
                 sources.add("source", "y")
 
-    def test_pack_digest_only_forwarded_for_matching_manifest(self):
+    def test_initial_input_roles_require_published_manifest(self):
+        for name in ("bundle", "source", "pool", "weights"):
+            with self.subTest(role=name), tempfile.TemporaryDirectory() as d:
+                root = Path(d) / name
+                root.mkdir()
+                (root / "x").write_bytes(b"x")
+                explicit = Path(d) / "inputs.json"
+                io.save_json(explicit, dict(schema="emofilm-reconstruction-inputs-v1", files=[
+                    dict(root=name, path="x", bytes=1, sha256=io.sha(root / "x"))]))
+                for supplied in (False, True):
+                    with self.subTest(explicit=supplied):
+                        with self.assertRaisesRegex(ValueError, "Missing published input manifest: " + name):
+                            io.Sources({name: root}, explicit if supplied else None,
+                                       io.sha(explicit) if supplied else None)
+
+    def test_registered_manifest_group_must_match_input_role(self):
+        for name in ("bundle", "source", "pool", "weights"):
+            for parent in (False, True):
+                with self.subTest(role=name, parent=parent), tempfile.TemporaryDirectory() as d:
+                    packed = Path(d)
+                    root = packed / name if parent else packed
+                    root.mkdir(exist_ok=True)
+                    (root / "x").write_bytes(b"x")
+                    wrong_group = "reconstruction" if name == "bundle" else "prepared"
+                    registry = fixture_registry({wrong_group: packed})
+                    with patch("emofilm_cpm.artifacts.published_groups", return_value=registry):
+                        with self.assertRaisesRegex(ValueError, "Input group differs"):
+                            io.Sources({name: root})
+
+    def test_explicit_manifest_requires_published_byte_copy(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "reconstruction"
+            root.mkdir()
+            (root / "x").write_bytes(b"x")
+            registry = fixture_registry(dict(reconstruction=root))
+            manifest = root / "artifacts.json"
+            copied = Path(d) / "manifest-copy.json"
+            copied.write_bytes(manifest.read_bytes())
+            with patch("emofilm_cpm.artifacts.published_groups", return_value=registry):
+                for explicit in (None, manifest, copied):
+                    with self.subTest(explicit=explicit):
+                        sources = io.Sources({"source": root}, explicit, io.sha(explicit) if explicit else None)
+                        sources.add("source", "x")
+                        self.assertEqual(sources.manifest[("source", "x")]["sha256"], io.sha(root / "x"))
+                copied.write_text(json.dumps(json.loads(manifest.read_text()), separators=(",", ":")))
+                self.assertNotEqual(io.sha(copied), io.sha(manifest))
+                with self.assertRaisesRegex(ValueError, "Explicit manifest must match a published input manifest"):
+                    io.Sources({"source": root}, copied, io.sha(copied))
+
+    def test_explicit_manifest_cannot_override_published_entries(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "reconstruction"
+            root.mkdir()
+            (root / "x").write_bytes(b"x")
+            registry = fixture_registry(dict(reconstruction=root))
+            override = Path(d) / "override.json"
+            entry = dict(path="x", bytes=7, sha256=hashlib.sha256(b"changed").hexdigest())
+            records = [dict(schema="emofilm-reconstruction-inputs-v1", files=[dict(entry, root="source")]),
+                       dict(version=1, group="reconstruction", files=[entry])]
+            with patch("emofilm_cpm.artifacts.published_groups", return_value=registry):
+                for record in records:
+                    with self.subTest(format=record.get("schema", "published")):
+                        io.save_json(override, record)
+                        with self.assertRaisesRegex(ValueError, "Explicit manifest must match a published input manifest"):
+                            io.Sources({"source": root}, override, io.sha(override))
+
+    def test_new_path_cannot_reuse_an_existing_artifact_digest(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            io.save_json(root / "artifacts.json", dict(version=1, group="test", files=[]))
-            other = root / "other.json"
-            io.save_json(other, dict(schema="emofilm-reconstruction-inputs-v1", files=[]))
-            with self.assertRaisesRegex(ValueError, "trusted manifest digest"):
-                io.Sources({"source": root}, other, io.sha(other))
-            with self.assertRaisesRegex(ValueError, "trusted manifest digest"):
-                io.Sources({"source": root})
+            (root / "x").write_bytes(b"x")
+            registry = fixture_registry(dict(reconstruction=root))
+            (root / "new").mkdir()
+            copied = root / "new/x"
+            copied.write_bytes((root / "x").read_bytes())
+            with patch("emofilm_cpm.artifacts.published_groups", return_value=registry):
+                sources = io.Sources({"source": root})
+            sources.add("source", "x", io.sha(root / "x"))
+            self.assertEqual(io.sha(copied), io.sha(root / "x"))
+            with self.assertRaisesRegex(ValueError, "Artifact manifest mismatch: source/new/x"):
+                sources.add("source", "new/x", io.sha(root / "x"))
 
     def test_explicit_digest_cannot_override_known_release(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
-            io.save_json(root / "artifacts.json", dict(version=1, group="reconstruction", files=[]))
-            with self.assertRaisesRegex(ValueError, "Conflicting published artifact digest"):
-                io.Sources({"source": root}, root / "artifacts.json", io.sha(root / "artifacts.json"))
+            (root / "x").write_bytes(b"x")
+            registry = fixture_registry(dict(reconstruction=root))
+            manifest = root / "artifacts.json"
+            record = json.loads(manifest.read_text())
+            record["unpublished"] = True
+            io.save_json(manifest, record)
+            with patch("emofilm_cpm.artifacts.published_groups", return_value=registry):
+                with self.assertRaisesRegex(ValueError, "Conflicting published artifact digest"):
+                    io.Sources({"source": root}, manifest, io.sha(manifest))
+                with self.assertRaisesRegex(ValueError, "Artifact manifest differs from the published release"):
+                    io.Sources({"source": root})
+
+    def test_manifest_changes_are_reported(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "reconstruction"
+            root.mkdir()
+            (root / "x").write_bytes(b"x")
+            registry = fixture_registry(dict(reconstruction=root))
+            manifest = root / "artifacts.json"
+            copied = Path(d) / "manifest-copy.json"
+            copied.write_bytes(manifest.read_bytes())
+            with patch("emofilm_cpm.artifacts.published_groups", return_value=registry):
+                sources = io.Sources({"source": root}, copied, io.sha(copied))
+            sources.add("source", "x")
+            self.assertEqual(sources.changed(), [])
+            copied.write_bytes(copied.read_bytes() + b"\n")
+            self.assertEqual(sources.changed(), ["artifact_manifest"])
+            manifest.write_bytes(manifest.read_bytes() + b"\n")
+            self.assertEqual(sources.changed(), ["artifact_manifest", "packed_artifact_manifest"])
 
     def test_manifest_sha_before_parsing(self):
         with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "reconstruction"
+            root.mkdir()
+            (root / "x").write_bytes(b"x")
+            registry = fixture_registry(dict(reconstruction=root))
             path = Path(d) / "manifest.json"
             path.write_text("not json")
-            with self.assertRaisesRegex(ValueError, "SHA"):
-                io.Sources({"source": d}, path, "0"*64)
+            with patch("emofilm_cpm.artifacts.published_groups", return_value=registry):
+                with self.assertRaisesRegex(ValueError, "Manifest SHA mismatch"):
+                    io.Sources({"source": root}, path, "0"*64)
 
     def test_fresh_output_no_overlap_and_guard(self):
         with tempfile.TemporaryDirectory() as d:
@@ -341,8 +479,20 @@ class ReconstructionTests(unittest.TestCase):
             fixture = pilot_fixture(Path(d))
             row = io.select_rows(fixture.plan.rows, "pilot")[0]
             (fixture.roots["weights"] / row["relative"] / "predictions.npz").write_bytes(b"changed")
-            with self.assertRaisesRegex(ValueError, "SHA mismatch"):
+            with self.assertRaisesRegex(ValueError, "Artifact checksum mismatch"):
                 reuse_fixture(fixture)
+
+    def test_pilot_reuse_rejects_source_changed_after_validation(self):
+        with tempfile.TemporaryDirectory() as d:
+            fixture = pilot_fixture(Path(d))
+            with patch("emofilm_cpm.artifacts.published_groups", return_value=fixture.registry), \
+                    patch.object(encoders, "contract", return_value={"test": 1}):
+                sources = io.Sources(fixture.roots)
+                sources.add("source", "preflight.json")
+                row = io.select_rows(fixture.plan.rows, "pilot")[0]
+                (fixture.roots["weights"] / row["relative"] / "predictions.npz").write_bytes(b"changed")
+                with self.assertRaisesRegex(ValueError, "SHA mismatch"):
+                    encoders.reuse_pilot(fixture.args, sources, fixture.plan)
 
     def test_contract_includes_shared_runtime_modules(self):
         args = SimpleNamespace(threads=2, manifest_sha256=None)
@@ -365,9 +515,11 @@ class ReconstructionTests(unittest.TestCase):
     def test_pilot_reuse_rejects_old_contract(self):
         with tempfile.TemporaryDirectory() as d:
             fixture = pilot_fixture(Path(d))
-            with patch.object(encoders, "contract", return_value={"new_contract": 2}):
+            with patch("emofilm_cpm.artifacts.published_groups", return_value=fixture.registry), \
+                    patch.object(encoders, "contract", return_value={"new_contract": 2}):
+                sources = io.Sources(fixture.roots)
                 with self.assertRaisesRegex(ValueError, "Incompatible/unverified pilot"):
-                    encoders.reuse_pilot(fixture.args, io.Sources(fixture.roots), fixture.plan)
+                    encoders.reuse_pilot(fixture.args, sources, fixture.plan)
 
     def test_no_private_imports_or_fit_entrypoints(self):
         root = Path(io.__file__).parent
@@ -404,9 +556,12 @@ class ReconstructionTests(unittest.TestCase):
             folder.mkdir(parents=True)
             (folder / "best_model.pt").write_bytes(b"invalid checkpoint")
             row = dict(relative="task/sub-S01", original=dict(checkpoint_sha256="0"*64))
+            registry = fixture_registry(dict(reconstruction=root))
+            with patch("emofilm_cpm.artifacts.published_groups", return_value=registry):
+                sources = io.Sources({"weights": root})
             with patch("torch.load") as load:
-                with self.assertRaisesRegex(ValueError, "SHA"):
-                    encoders.load_frozen(io.Sources({"weights": root}), row, {})
+                with self.assertRaisesRegex(ValueError, "SHA mismatch"):
+                    encoders.load_frozen(sources, row, {})
                 load.assert_not_called()
 
 

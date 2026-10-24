@@ -50,7 +50,7 @@ identities, and counts.
 
 ## Automated tests
 
-The suite contains 152 tests covering model execution, checkpoint loading,
+The suite contains 172 tests covering model execution, checkpoint loading,
 activation variants, target exclusion, coordinate alignment, scoring, residual
 projection, reference aggregation, input manifests, and output coverage.
 Additional tests check reuse of previously evaluated pilot folds and handling
@@ -62,6 +62,13 @@ implementation. Source-version records identify the model definitions and
 analysis functions retained from the experiments. Continuous integration
 runs the tests, file-integrity checks, and reference-table aggregation on
 each push.
+
+On 24 October 2026, all eight input collections (32,457 files) passed full
+SHA256 verification against the published manifests. Isolated wheel and
+source-distribution installs were also checked: both include the release
+registry and reject unregistered inputs or a missing registry. Analysis entry
+points require the published input group, manifest, and file checksums before
+loading arrays or weights.
 
 ## Files needed to repeat these checks
 

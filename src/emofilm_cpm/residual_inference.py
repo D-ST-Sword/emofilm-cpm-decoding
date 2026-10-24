@@ -93,7 +93,7 @@ def main():
     if not 0 <= args.pilot_subjects <= 30:
         raise ValueError("Invalid participant limit")
     source = args.source.resolve()
-    artifacts = verify_tree(source)
+    artifacts = verify_tree(source, group='residual')
     manifest_hash = digest(source / 'artifacts.json')
     if digest(source / 'protocol.json') != '0e0b37f5e2b2035c2cb068c522f8a8b60b9345eacdae131d20472a8267a08d47':
         raise ValueError('Not the frozen strict-residual protocol')

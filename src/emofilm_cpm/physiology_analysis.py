@@ -24,6 +24,7 @@ import subprocess
 import sys
 import time
 
+from .artifacts import verify_tree
 
 HERE = Path(__file__).resolve().parent
 SOURCE_HASHES = {
@@ -141,6 +142,8 @@ def expected_outputs(verified_ids):
 def preflight(bundle, verified_root, output, atol=0.0, rtol=0.0):
     require(all(math.isfinite(v) and v >= 0 for v in (atol, rtol)), "Invalid numerical tolerance")
     require(bundle.is_dir() and verified_root.is_dir(), "Missing canonical root")
+    verify_tree(bundle, group='prepared')
+    verify_tree(verified_root, group='physiology')
     versions = {name: importlib.metadata.version(name) for name in PACKAGES}
     require(versions == PACKAGES, "Use the pinned CPU environment; package versions differ")
     hashes = {}

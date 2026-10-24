@@ -1,0 +1,43 @@
+"""Check an isolated wheel install without importing the source checkout."""
+import json
+from pathlib import Path
+import sys
+import tempfile
+
+
+def main():
+    target, documented = (Path(value).resolve() for value in sys.argv[1:])
+    sys.path.insert(0, str(target))
+    from emofilm_cpm import artifacts
+
+    assert Path(artifacts.__file__).resolve().is_relative_to(target)
+    assert artifacts.published_groups() == json.loads(documented.read_text())['groups']
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        (root / 'x').write_text('synthetic')
+        manifest = root / 'artifacts.json'
+        manifest.write_text(json.dumps(dict(version=1, group='main', files=[
+            dict(path='x', bytes=9, sha256=artifacts.digest(root / 'x'))])))
+        try:
+            artifacts.verify_tree(root, manifest_sha256=artifacts.digest(manifest))
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('Installed package accepted an unregistered manifest')
+    resource = target / 'emofilm_cpm/input_packs.json'
+    content = resource.read_bytes()
+    resource.unlink()
+    try:
+        try:
+            artifacts.published_groups()
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('Missing installed registry did not stop validation')
+    finally:
+        resource.write_bytes(content)
+    print('PASS: isolated installed registry and fail-closed validation')
+
+
+if __name__ == '__main__':
+    main()

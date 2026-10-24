@@ -28,3 +28,12 @@ jobs:
         run: python -m emofilm_cpm.release_check --root . --staged
       - name: Recompute frozen reference statistics
         run: python -m emofilm_cpm.reference --reference-dir reference
+      - name: Verify installed release registry
+        run: |
+          python -m pip install build
+          python -m build --outdir .test_tmp/dist
+          python -m pip install --no-deps --target .test_tmp/wheel-install .test_tmp/dist/*.whl
+          python -I -B tests/check_installed_registry.py .test_tmp/wheel-install provenance/input_packs.json
+          python -m pip wheel --no-deps --wheel-dir .test_tmp/from-sdist .test_tmp/dist/*.tar.gz
+          python -m pip install --no-deps --target .test_tmp/sdist-install .test_tmp/from-sdist/*.whl
+          python -I -B tests/check_installed_registry.py .test_tmp/sdist-install provenance/input_packs.json

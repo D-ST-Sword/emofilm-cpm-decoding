@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "distribution": "Inputs are not hosted in Git or GitHub releases; obtain separately from the authors.",
+  "groups": {
+    "ablation": {
+      "files": 960,
+      "uncompressed_bytes": 1751378630,
+      "manifest_sha256": "fc51c67afb2fbb552cbcbf82eec96fe9babec7fafe2052e876dbd98664c9c0a5"
+    },
+    "main": {
+      "files": 18902,
+      "uncompressed_bytes": 35816188409,
+      "manifest_sha256": "8444c6026b4880d8c08be5f50868e6bc8d2aa6f06590f705c7c61351da5758f9"
+    },
+    "matched": {
+      "files": 1707,
+      "uncompressed_bytes": 1528745726,
+      "manifest_sha256": "c38896efbe14f14eadd25fed0d40b044a173599fd806f2ff9a55e6b90ae7d56e"
+    },
+    "physiology": {
+      "files": 773,
+      "uncompressed_bytes": 25598524,
+      "manifest_sha256": "33ed1b8ece5b5540aee0485b5acbf4b0784afa6fdde1704cd28830845d0caae9"
+    },
+    "prepared": {
+      "files": 1030,
+      "uncompressed_bytes": 2127728670,
+      "manifest_sha256": "98066b9c3acf6a614bf59a4356f8931a361fa2444de1404ab6edfbfb2981f745"
+    },
+    "reconstruction": {
+      "files": 3019,
+      "uncompressed_bytes": 5184397256,
+      "manifest_sha256": "290f67da682acbbc7654419d02b2ad7cc69513d14afb4dd496d250b1b9fe914a"
+    },
+    "residual": {
+      "files": 306,
+      "uncompressed_bytes": 579268643,
+      "manifest_sha256": "08dca087670e280aad73c380c5fb7fb51d5c98f965e0c03569599c0d4957825d"
+    },
+    "routes": {
+      "files": 5760,
+      "uncompressed_bytes": 10657676624,
+      "manifest_sha256": "1fcba4caa1ce2d9168773c8c70ee2275388c6fc66b5ef9bc4f72c08a12c42174"
+    }
+  }
+}

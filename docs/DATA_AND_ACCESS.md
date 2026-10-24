@@ -33,6 +33,10 @@ Each group's `artifacts.json` lists individual SHA256 checksums so that inputs
 can be matched to the analysis version. These manifests describe the files;
 they do not contain the data or weights themselves.
 
+The installed package includes the same input registry. Workflows require
+matching published manifests and file checksums before reading analysis arrays
+or loading weights, including when input directories have been moved.
+
 The prepared inputs contain derived numerical data and model parameters, not
 raw MRI scans or film clips. Paths recorded in checkpoint metadata document the
 original experiments; the workflows use the directories specified at runtime.

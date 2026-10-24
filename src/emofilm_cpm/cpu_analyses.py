@@ -12,6 +12,7 @@ from .artifacts import checked_path, digest, new_output, verify_tree
 
 def preflight(bundle):
     bundle = Path(bundle).resolve()
+    verify_tree(bundle, group='prepared')
     if digest(bundle / 'config/protocol.json') != '80326eb2e6abc85ddb1d8912c3a3531d821ce2f880cddfe74c912f9ccd69c263':
         raise ValueError('Not the corrected main-analysis protocol')
     release = json.loads((bundle / 'manifests/release_sha256.json').read_text())
@@ -47,8 +48,6 @@ def run(bundle, output, *, refit_ridge=False):
     if sys.flags.optimize:
         raise ValueError('Run without -O; numerical invariants require enabled assertions')
     bundle = Path(bundle).resolve()
-    if (bundle / 'artifacts.json').is_file():
-        verify_tree(bundle)
     files = preflight(bundle)
     reference_names = {p.name for p in (bundle / 'results/cpu').iterdir() if p.is_file()}
     if len(reference_names) != 81:

@@ -31,7 +31,7 @@ PROTOCOL_SHA = "80326eb2e6abc85ddb1d8912c3a3531d821ce2f880cddfe74c912f9ccd69c263
 MODEL_SHA = "86a82930447040d021631672464a58889e698c82f2b13c8f0a33fb50d2e0a219"
 ENGINE_SHA = "f732fbd20aa60f10986d6c27594a07345157a0feed75360c65aeec1e56be0398"
 RUNTIME_MODULES = (
-    "__init__.py", "artifacts.py", "_model_definitions.py", "_scoring_definitions.py",
+    "__init__.py", "artifacts.py", "input_packs.json", "_model_definitions.py", "_scoring_definitions.py",
     "_reconstruction_io.py", "_reconstruction_kernels.py", "_reconstruction_models.py",
     "_pool_kernels.py", "reconstruction.py", "reconstruction_encoders.py", "component_pool.py",
 )
@@ -83,40 +83,29 @@ class Sources:
         if manifest:
             require(digest_string(manifest_sha256) and sha(manifest) == manifest_sha256, "Manifest SHA mismatch")
         checked_roots = set()
-        for root in self.roots.values():
+        for alias, root in self.roots.items():
+            require(alias in {"bundle", "source", "pool", "weights"}, "Unknown analysis input role")
+            expected_group = "prepared" if alias == "bundle" else "reconstruction"
             packed = next((p for p in (root, root.parent) if (p / "artifacts.json").is_file()), None)
-            if packed is not None and packed not in checked_roots:
+            require(packed is not None, "Missing published input manifest: " + alias)
+            if packed not in checked_roots:
                 self.auto_manifests[packed / "artifacts.json"] = sha(packed / "artifacts.json")
                 trusted = manifest_sha256 if manifest and Path(manifest).resolve() == packed / "artifacts.json" else None
-                record = verify_tree(packed, manifest_sha256=trusted)
+                record = verify_tree(packed, manifest_sha256=trusted, group=expected_group)
                 checked_roots.add(packed)
-                for alias, directory in self.roots.items():
+                for name, directory in self.roots.items():
                     if directory == packed or packed in directory.parents:
-                        self.manifest_roots.add(alias)
+                        require(("prepared" if name == "bundle" else "reconstruction") == record["group"],
+                                "Input group differs from analysis role")
+                        self.manifest_roots.add(name)
                         for entry in record["files"]:
                             path = checked_path(packed, entry["path"])
                             if directory in path.parents:
                                 rel = str(path.relative_to(directory))
-                                self.manifest[(alias, rel)] = dict(entry, path=rel)
+                                self.manifest[(name, rel)] = dict(entry, path=rel)
         if manifest:
-            data = json.loads(Path(manifest).read_text())
-            if data.get("version") == 1:
-                packed = Path(manifest).resolve().parent
-                data = {"schema": "emofilm-reconstruction-inputs-v1", "files": [
-                    dict(entry, root=alias, path=str(checked_path(packed, entry["path"]).relative_to(directory)))
-                    for entry in data["files"] for alias, directory in self.roots.items()
-                    if directory in checked_path(packed, entry["path"]).parents]}
-            require(data.get("schema") == "emofilm-reconstruction-inputs-v1", "Unknown artifact manifest schema")
-            seen = set()
-            for entry in data["files"]:
-                root, rel = entry["root"], str(relative(entry["path"]))
-                key = (root, rel)
-                require(root in {"bundle", "source", "pool", "weights"} and key not in seen
-                        and type(entry["bytes"]) is int and entry["bytes"] >= 0
-                        and digest_string(entry["sha256"]), "Invalid/duplicate manifest entry")
-                self.manifest[key] = entry
-                seen.add(key)
-                self.manifest_roots.add(root)
+            require(manifest_sha256 in self.auto_manifests.values(),
+                    "Explicit manifest must match a published input manifest")
 
     def path(self, root, rel):
         path = checked_path(self.roots[root], str(relative(rel)))

@@ -67,6 +67,14 @@ The verification command compares the manifest with the recorded checksum and
 then checks each file. All input locations are configured through directory
 arguments; the commands use local files without automatic downloads.
 
+Each workflow requires the published manifest for its input group, including
+prepared arrays and model weights. Missing manifests, a different group, or
+nonmatching checksums stop execution before analysis. The release registry is
+included in the installed package and matches `provenance/input_packs.json`.
+Moving an intact input group is supported. A custom manifest path must contain
+an unchanged copy of a published manifest; supplying a checksum does not
+register a new input version. These checks also apply to pilot and partial runs.
+
 The examples write results to the sibling directory `../emofilm-runs`, keeping
 inputs and outputs separate. Each analysis requires a new output directory and
 preserves existing results. Input groups contain model parameters and derived

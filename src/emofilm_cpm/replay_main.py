@@ -86,25 +86,16 @@ def fresh_output(output, *inputs):
 class ArtifactPack:
     """Expected hashes are supplied externally, never derived from loaded weights."""
     def __init__(self, root, inventory=None, manifest_sha256=None, stage=None):
+        from .artifacts import verify_tree
         self.root = Path(root).resolve(strict=True)
         self.inventory = Path(inventory) if inventory else self.root / 'artifacts.json'
+        raw = verify_tree(self.root, manifest_path=self.inventory,
+                          manifest_sha256=manifest_sha256, group=stage)
         self.sha256 = digest(self.inventory)
-        require(manifest_sha256 is None or self.sha256 == manifest_sha256, 'Inventory SHA mismatch')
-        self.data = read_json(self.inventory)
-        if isinstance(self.data.get('files'), list):
-            from .artifacts import verify_tree
-            raw = self.data
-            require(raw.get('version') == 1, 'Unsupported artifacts manifest')
-            if self.inventory.resolve() == (self.root / 'artifacts.json').resolve():
-                verify_tree(self.root)
-            files = {r['path']: {k: r[k] for k in ('sha256', 'bytes')} for r in raw['files']}
-            require(len(files) == len(raw['files']), 'Duplicate artifact path')
-            self.data = dict(schema_version=1, stage=stage, files=files, rows=[
-                {'folder': str(Path(p).parent)} for p in sorted(files)
-                if p.endswith('/complete.json') and p.startswith('checkpoints/')])
-        require(self.data.get('schema_version') == 1 and isinstance(self.data.get('files'), dict),
-                'Require schema_version=1 and relative files SHA256/bytes mapping')
-        require(stage is None or self.data.get('stage') == stage, 'Wrong replay artifact stage')
+        files = {r['path']: {k: r[k] for k in ('sha256', 'bytes')} for r in raw['files']}
+        self.data = dict(schema_version=1, stage=raw['group'], files=files, rows=[
+            {'folder': str(Path(p).parent)} for p in sorted(files)
+            if p.endswith('/complete.json') and p.startswith('checkpoints/')])
         self.checked = {}
         for name, info in self.data['files'].items():
             local_path(self.root, name)
@@ -177,7 +168,9 @@ def export_inventory(inventory, references):
 
 
 def bundle_context(bundle, arrays=True):
+    from .artifacts import verify_tree
     bundle = Path(bundle).resolve(strict=True)
+    verify_tree(bundle, group='prepared')
     release_path = bundle / 'manifests/release_sha256.json'
     require(digest(release_path) == RELEASE_SHA, 'Unreviewed prepared-input release')
     release = read_json(release_path)

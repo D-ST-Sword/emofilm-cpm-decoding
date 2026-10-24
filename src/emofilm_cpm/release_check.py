@@ -104,6 +104,10 @@ def inspect(root, *, staged=False):
             source_manifest = json.loads(content)
     if source_manifest is None:
         raise ValueError('Missing source manifest in release payload')
+    documented_registry = json.loads((root / 'provenance/input_packs.json').read_text())
+    installed_registry = json.loads((root / 'src/emofilm_cpm/input_packs.json').read_text())
+    if installed_registry != documented_registry:
+        raise ValueError('Packaged input registry differs from the documented release')
     for row in source_manifest['files']:
         if row['path'] not in checked or checked[row['path']]['sha256'] != row['sha256']:
             raise ValueError('Frozen source/reference hash mismatch: ' + row['path'])

@@ -42,6 +42,26 @@ it is included in the main and residual analyses, where its results are complete
   runs within a held-out participant. Participant-level scores are the units
   used in the paired statistical comparisons.
 
+## Spatial association inputs
+
+For spatial associations, ratings are interpolated on a 0.1-second film-time
+grid and convolved with the canonical SPM HRF using 32 seconds of kernel
+support. The convolved signals are sampled at the movie-relative scan times
+(TR = 1.3 seconds), then detrended and band-pass filtered at 0.01-0.1 Hz to
+match the temporal filtering of the ROI time series. This step uses
+`nilearn.signal.clean` with `standardize=False`. Filtering is performed on the
+full sampled run before applying the analysis mask; zeros outside convolution
+support represent baseline, not observed ratings.
+
+Spatial correlations use time points within the movie and rating support,
+with at least 32 seconds of preceding rating history. The primary spatial
+input is `hrf_filtered` with `spatial_valid`; `event_only` and `hrf_unfiltered`
+are separately identified diagnostics. Behavioral reconstruction uses
+unconvolved ratings with `annotation_valid`. Decoder targets are also
+unconvolved and use the 4-TR delay described above, not the HRF-convolved
+spatial design. These arrays and masks are supplied in the versioned prepared
+input pack rather than regenerated during checkpoint replay.
+
 ## Model implementation
 
 `_model_definitions.py` and `_factory.py` contain the model definitions used in
