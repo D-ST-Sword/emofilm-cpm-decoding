@@ -4,6 +4,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import shutil
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -511,6 +512,34 @@ class ReconstructionTests(unittest.TestCase):
                     imports = [node.module] if node.module else [alias.name for alias in node.names]
                     for imported in imports:
                         self.assertIn(imported + ".py", io.RUNTIME_MODULES)
+
+    def test_pilot_contract_is_portable_and_requires_packaged_registry(self):
+        with tempfile.TemporaryDirectory() as d, \
+                patch.dict("sys.modules", {"torch": SimpleNamespace(__version__="test")}):
+            fixture = pilot_fixture(Path(d) / "inputs")
+            fixture.args.threads = 2
+            fixture.args.manifest_sha256 = None
+            fixture.report["encoder_contract"] = encoders.contract(fixture.args)
+            seal_pilot_fixture(fixture)
+            package = Path(d) / "site-packages/emofilm_cpm"
+            shutil.copytree(Path(encoders.__file__).parent, package,
+                            ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+            with patch.object(encoders, "__file__", str(package / "reconstruction_encoders.py")), \
+                    patch.object(io, "__file__", str(package / "_reconstruction_io.py")), \
+                    patch("emofilm_cpm.artifacts.published_groups", return_value=fixture.registry):
+                installed = encoders.contract(fixture.args)
+                self.assertEqual(installed, fixture.report["encoder_contract"])
+                self.assertEqual(installed["artifact_policy_sha256"], io.sha(package / "input_packs.json"))
+                sources = io.Sources(fixture.roots)
+                sources.add("source", "preflight.json")
+                reused = encoders.reuse_pilot(fixture.args, sources, fixture.plan)
+                self.assertEqual(len(reused), 5)
+                self.assertTrue(all(row["execution"] == "reused_pilot" for row in reused))
+                (package / "input_packs.json").unlink()
+                with self.assertRaises(FileNotFoundError):
+                    encoders.contract(fixture.args)
+                with self.assertRaises(FileNotFoundError):
+                    encoders.reuse_pilot(fixture.args, sources, fixture.plan)
 
     def test_pilot_reuse_rejects_old_contract(self):
         with tempfile.TemporaryDirectory() as d:

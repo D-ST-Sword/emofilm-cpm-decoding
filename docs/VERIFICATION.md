@@ -1,6 +1,7 @@
 # Reproducibility checks
 
-The checks below were completed on 23 October 2026. They compare inference
+The inference and analysis checks below were completed on 23 October 2026.
+They compare inference
 from pretrained weights, analyses of saved predictions, and summary statistics
 with the reference results.
 
@@ -50,12 +51,12 @@ identities, and counts.
 
 ## Automated tests
 
-The suite contains 172 tests covering model execution, checkpoint loading,
+The suite contains 186 tests covering model execution, checkpoint loading,
 activation variants, target exclusion, coordinate alignment, scoring, residual
 projection, reference aggregation, input manifests, and output coverage.
 Additional tests check reuse of previously evaluated pilot folds and handling
 of incomplete or inconsistent inputs. The test command is given in
-[the reproduction guide](REPRODUCE.md).
+[the reproduction guide](REPRODUCE.md). All 186 tests passed on 27 October 2026.
 
 Source and workflow changes were independently reviewed before and after
 implementation. Source-version records identify the model definitions and

@@ -33,6 +33,65 @@ class AlignmentTests(unittest.TestCase):
                 alignment.decoder_targets([0, 1], 0, [0, 1], [[1], [2]],
                                           movie_duration_seconds=duration)
 
+    def test_nonzero_onset_first_delayed_tr_preserves_windows(self):
+        tr = 1.3
+        for n_scans in (27, 70):
+            with self.subTest(n_scans=n_scans):
+                y, valid = alignment.decoder_targets(
+                    np.arange(n_scans)*tr, 3*tr, [0, 100], [[1], [2]],
+                    movie_duration_seconds=100)
+                np.testing.assert_array_equal(valid, np.arange(n_scans) >= 7)
+                self.assertEqual(y[7, 0], 1.)
+                self.assertTrue(np.isnan(y[:7]).all())
+                np.testing.assert_array_equal(
+                    alignment.window_starts(valid), np.arange(7, n_scans - 19, 5))
+
+    def test_nonzero_onset_last_supported_tr(self):
+        tr = 1.3
+        y, valid = alignment.decoder_targets(
+            np.arange(11)*tr, 3*tr, [0, 2*tr], [[1], [3]],
+            movie_duration_seconds=100)
+        np.testing.assert_array_equal(np.flatnonzero(valid), [7, 8, 9])
+        np.testing.assert_array_equal(y[[7, 9], 0], [1., 3.])
+        self.assertTrue(np.isnan(y[10]).all())
+
+    def test_movie_zero_roundoff_and_real_outside(self):
+        onset = 3*1.3
+        y, valid = alignment.decoder_targets(
+            [onset - 1e-8, 3.9, onset, onset + 1e-8], onset,
+            [-1, 10], [[1], [12]], movie_duration_seconds=10, delay_trs=0)
+        np.testing.assert_array_equal(valid, [False, True, True, True])
+        self.assertTrue(np.isnan(y[0]).all())
+
+    def test_nonzero_onset_movie_end_remains_half_open(self):
+        tr = 1.3
+        end = 7*tr
+        y, valid = alignment.decoder_targets(
+            [end - 1e-8, end, end + 1e-8], tr, [0, 100], [[0], [100]],
+            movie_duration_seconds=6*tr)
+        np.testing.assert_array_equal(valid, [True, False, False])
+        self.assertTrue(np.isnan(y[1:]).all())
+
+    def test_support_snapping_is_scale_adaptive_not_endpoint_padding(self):
+        for scale, origin in ((1e-6, 0.), (1., 0.), (1e3, 0.), (1., 1e6)):
+            tr = 1.3*scale
+            onset = origin + 3*tr
+            lower, upper = .3*scale, 2.6*scale
+            for gap in (1e-8, 1e-8*scale):
+                with self.subTest(scale=scale, origin=origin, gap=gap):
+                    query = np.array([lower-gap, lower, lower+gap,
+                                      upper-gap, upper, upper+gap])
+                    y, valid = alignment.decoder_targets(
+                        onset + 4*tr + query, onset, [lower, upper], [[1], [3]],
+                        movie_duration_seconds=100*scale, tr_seconds=tr)
+                    np.testing.assert_array_equal(valid, [False, True, True, True, True, False])
+                    np.testing.assert_array_equal(y[[1, 4], 0], [1., 3.])
+                    self.assertTrue(np.isnan(y[[0, 5]]).all())
+                    self.assertGreater(y[2, 0], 1.)
+                    self.assertLess(y[3, 0], 3.)
+                    strict = alignment.supported_interp([lower, upper], [[1], [3]], query)
+                    self.assertTrue(np.isnan(strict[[0, 5]]).all())
+
     def test_windows_do_not_bridge_gaps(self):
         valid = np.array([1, 1, 1, 0, 1, 1, 1, 1], dtype=bool)
         np.testing.assert_array_equal(alignment.window_starts(valid, 3, 1), [0, 4, 5])

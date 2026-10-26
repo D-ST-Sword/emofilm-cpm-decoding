@@ -92,10 +92,10 @@ def contract(args):
     import torch
     import pandas
     import scipy
-    policy = Path(__file__).resolve().parents[2] / "provenance/input_packs.json"
+    policy = Path(__file__).resolve().with_name("input_packs.json")
     return dict(threads=args.threads, torch=torch.__version__, numpy=np.__version__,
                 python=platform.python_version(), pandas=pandas.__version__, scipy=scipy.__version__, tolerances=TOLERANCES,
-                code_sha256=io.implementation_hashes(), artifact_policy_sha256=io.sha(policy) if policy.is_file() else None,
+                code_sha256=io.implementation_hashes(), artifact_policy_sha256=io.sha(policy),
                 manifest_sha256=args.manifest_sha256)
 
 

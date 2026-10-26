@@ -1,4 +1,5 @@
 """Check an isolated wheel install without importing the source checkout."""
+import importlib.metadata
 import json
 from pathlib import Path
 import sys
@@ -8,9 +9,10 @@ import tempfile
 def main():
     target, documented = (Path(value).resolve() for value in sys.argv[1:])
     sys.path.insert(0, str(target))
-    from emofilm_cpm import artifacts
+    from emofilm_cpm import __version__, artifacts
 
     assert Path(artifacts.__file__).resolve().is_relative_to(target)
+    assert __version__ == importlib.metadata.version('emofilm-cpm-decoding')
     assert artifacts.published_groups() == json.loads(documented.read_text())['groups']
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)

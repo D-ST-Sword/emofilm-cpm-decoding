@@ -43,8 +43,8 @@
     },
     {
       "path": "docs/VERIFICATION.md",
-      "bytes": 5088,
-      "sha256": "eb45e2eee25da77b9549ce4900a999767092d745fde1f89db44036e6eace08e7"
+      "bytes": 5152,
+      "sha256": "05ee3c332d07a604e7f82fe38005b6b6582ee2715203d0086c1c5d40a4decbc6"
     },
     {
       "path": "provenance/cpu_residual_pipeline.json",
@@ -239,7 +239,7 @@
     {
       "path": "src/emofilm_cpm/__init__.py",
       "bytes": 102,
-      "sha256": "df77917a9d6da33dd64dd809e126686bb73c631ef5aee70d57800d3510f201b6"
+      "sha256": "d9fa1492e26eec448a4a3d7b611843ded8d02c45e5ba2c1e239ad4b84d479162"
     },
     {
       "path": "src/emofilm_cpm/_alignment_definitions.py",
@@ -318,8 +318,8 @@
     },
     {
       "path": "src/emofilm_cpm/alignment.py",
-      "bytes": 2775,
-      "sha256": "9f7f47c95712706b970560b4f34e888f741184272f1a02990f55cfa7e9c16cae"
+      "bytes": 3568,
+      "sha256": "9b819e6ce670ff2d8b317b3f5ba6e146d15ecfafa93624268626973c53bd9712"
     },
     {
       "path": "src/emofilm_cpm/artifacts.py",
@@ -363,13 +363,13 @@
     },
     {
       "path": "src/emofilm_cpm/reconstruction.py",
-      "bytes": 12564,
-      "sha256": "b945fa14a0f992f2a719e25092dc2bf6fe253a147fdaa5581eaacb9dd1acbf82"
+      "bytes": 12755,
+      "sha256": "515fef63421d4f66b29eecee3b25590c465f8901f377bf49ed6309c04811f5a4"
     },
     {
       "path": "src/emofilm_cpm/reconstruction_encoders.py",
-      "bytes": 15642,
-      "sha256": "add8d7d88f955d059646f446f9cf5adba606a57259581d3ed5d8f11293fb2e54"
+      "bytes": 15599,
+      "sha256": "9f2109256384cd4f3d23f72aa14f45bc87c7b95f38861a54f37e722d1bb24412"
     },
     {
       "path": "src/emofilm_cpm/reference.py",
@@ -418,8 +418,8 @@
     },
     {
       "path": "tests/check_installed_registry.py",
-      "bytes": 1517,
-      "sha256": "9f68182d13e381404ef8d33c4c6b7d2f47302c71bd2cd6592f0d27e0358f19cd"
+      "bytes": 1633,
+      "sha256": "e178b35d81d587a0df761a84edefb7e3eee220bb0db31407fb438d3d416c5e9e"
     },
     {
       "path": "tests/release_fixtures.py",
@@ -433,8 +433,8 @@
     },
     {
       "path": "tests/test_core.py",
-      "bytes": 7619,
-      "sha256": "fc25cc69160bb19c5c964f04ee49b7e916927a7741282270a7b26e5e51a55dd6"
+      "bytes": 10632,
+      "sha256": "4ecc126555ebf43922eaca698d2644feb3e5a5a8a8caf41982cacceb435a6d15"
     },
     {
       "path": "tests/test_input_versions.py",
@@ -458,8 +458,13 @@
     },
     {
       "path": "tests/test_reconstruction_pipeline.py",
-      "bytes": 31267,
-      "sha256": "972f9eb251a0b4f797080d878d5c4da88577bcfe2a2f320886cec66c568f74d3"
+      "bytes": 33151,
+      "sha256": "2ae9d373c4abc1b2d9f35cad0ee1dbd67ccc1d5d5fde4da279ac415d6fd94469"
+    },
+    {
+      "path": "tests/test_reconstruction_statistics.py",
+      "bytes": 5422,
+      "sha256": "8aaaa80ca71ba37537a09f9188e3ab7042492b3fd1c3b5fc659862c1b46012f8"
     },
     {
       "path": "tests/test_reference.py",

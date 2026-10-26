@@ -86,9 +86,13 @@ def compare_frame(actual, expected):
     for column in actual:
         a, b = actual[column].to_numpy(), expected[column].to_numpy()
         if column in numbers:
-            checks[column] = io.difference(a, b, 1e-6, 1e-6)
             if column.startswith("p_"):
-                checks[column]["passed"] &= bool(np.array_equal(a < .05, b < .05))
+                checks[column] = io.difference(a, b, 0.0, 1e-8)
+                checks[column]["passed"] &= bool(
+                    ((a >= 0) & (a <= 1)).all() and ((b >= 0) & (b <= 1)).all()
+                    and np.array_equal(a < .05, b < .05))
+            else:
+                checks[column] = io.difference(a, b, 1e-6, 1e-6)
         else:
             checks[column] = dict(passed=bool(np.array_equal(pd.Series(a).fillna(""), pd.Series(b).fillna(""))))
     return dict(passed=all(c["passed"] for c in checks.values()), columns=checks, rows=len(actual))

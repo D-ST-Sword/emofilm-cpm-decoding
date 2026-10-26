@@ -4,8 +4,7 @@ import numpy as np
 from . import _alignment_definitions as original
 
 
-def supported_interp(times, values, query):
-    """Interpolate observed ratings only; unsupported queries return NaN."""
+def _interpolation_inputs(times, values, query):
     times = np.asarray(times, dtype=float)
     values = np.asarray(values, dtype=float)
     query = np.asarray(query, dtype=float)
@@ -14,7 +13,20 @@ def supported_interp(times, values, query):
             or not np.isfinite(times).all() or not np.isfinite(values).all()
             or not np.isfinite(query).all() or not np.all(np.diff(times) > 0)):
         raise ValueError("Expected finite, increasing times and matching 2-D ratings")
-    return original.supported_interp(times, values, query)
+    return times, values, query
+
+
+def supported_interp(times, values, query):
+    """Interpolate observed ratings only; unsupported queries return NaN."""
+    return original.supported_interp(*_interpolation_inputs(times, values, query))
+
+
+def _snap_clock_boundaries(values, boundaries, scale):
+    """Use operand magnitudes before cancellation to bound clock roundoff."""
+    for boundary in boundaries:
+        tolerance = np.finfo(float).eps * (scale + abs(boundary))
+        values = np.where(np.abs(values - boundary) <= tolerance, boundary, values)
+    return values
 
 
 def decoder_targets(scan_seconds, movie_onset_seconds, annotation_times, ratings,
@@ -28,8 +40,13 @@ def decoder_targets(scan_seconds, movie_onset_seconds, annotation_times, ratings
             or not np.isfinite(movie_duration_seconds) or movie_duration_seconds <= 0):
         raise ValueError("Invalid scan coordinates, movie timing, TR or delay")
     movie_time = scan_seconds - movie_onset_seconds
-    query = movie_time - tr_seconds * delay_trs
-    targets = supported_interp(annotation_times, ratings, query)
+    delay = tr_seconds * delay_trs
+    annotation_times, ratings, query = _interpolation_inputs(
+        annotation_times, ratings, movie_time - delay)
+    scale = np.abs(scan_seconds) + abs(movie_onset_seconds)
+    query = _snap_clock_boundaries(query, annotation_times[[0, -1]], scale + abs(delay))
+    movie_time = _snap_clock_boundaries(movie_time, (0., movie_duration_seconds), scale)
+    targets = original.supported_interp(annotation_times, ratings, query)
     valid = ((movie_time >= 0) & (movie_time < movie_duration_seconds)
              & np.isfinite(targets).all(axis=1))
     targets[~valid] = np.nan
