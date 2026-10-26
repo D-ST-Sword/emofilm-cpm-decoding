@@ -43,9 +43,10 @@ original experiments; the workflows use the directories specified at runtime.
 
 ## Repository access and licensing
 
-The repository is currently private. A software license has not yet been
-selected. Code licensing and the redistribution terms for datasets and atlases
-will be specified before public release.
+The repository remains private and is licensed under the
+[MIT License](../LICENSE.txt). External datasets and atlases retain their
+original licenses. The repository license does not change the terms for
+separately distributed datasets or other third-party materials.
 
 ## File integrity
 

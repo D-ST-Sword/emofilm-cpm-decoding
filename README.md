@@ -94,3 +94,10 @@ MRI preprocessing and ROI extraction precede these workflows. Neural inference
 uses existing model weights; the behavioral and physiology workflows also fit
 the statistical Ridge models described in the guide. Figure-generation scripts
 are not included at present.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE.txt). External
+datasets and atlases retain their original licenses. See
+[data and model access](docs/DATA_AND_ACCESS.md) for information about inputs
+and pretrained weights, which are distributed separately.

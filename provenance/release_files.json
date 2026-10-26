@@ -17,9 +17,14 @@
       "sha256": "f096a11af5839895a52771bdded2dee8619b170a78ee2bf247bdced6f364d7a7"
     },
     {
+      "path": "LICENSE.txt",
+      "bytes": 1084,
+      "sha256": "0b7928565d8ce8347a263cb58e75bf44e27142aa4957c8cf8343359982e10362"
+    },
+    {
       "path": "README.md",
-      "bytes": 4329,
-      "sha256": "00b0ab66db709ca0e909151f26758a0c9ca3848f22f19f42fc2402c411b5700a"
+      "bytes": 4607,
+      "sha256": "466bd3a06f5fe442471e014ab902ef4e5f19c0dc61748fc510b057f793018a40"
     },
     {
       "path": "docs/ANALYSES.md",
@@ -28,8 +33,8 @@
     },
     {
       "path": "docs/DATA_AND_ACCESS.md",
-      "bytes": 2689,
-      "sha256": "cb9031486e0369d1564b8fb1c9d2026cbc381c9a307a102396002e094316b084"
+      "bytes": 2763,
+      "sha256": "5e825916eaaa3eadb195761677ab2b56abcca0c6207d700feb6c5b74a43b7a9f"
     },
     {
       "path": "docs/REPRODUCE.md",
@@ -78,8 +83,8 @@
     },
     {
       "path": "pyproject.toml",
-      "bytes": 576,
-      "sha256": "d3dc4e07b42774e4c410eccb73c00a2885684d94ba69fd4ec03046a8c9c5c8cd"
+      "bytes": 628,
+      "sha256": "2a658a88bf170d6c95692e4aea26b58e235c5a071759193387aa9c3a5599186a"
     },
     {
       "path": "reference/columns.json",
