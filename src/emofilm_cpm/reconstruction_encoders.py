@@ -113,7 +113,7 @@ def validate_pilot_inventory(inventory, sources, plan, rows):
     required = {key: entry["sha256"] for key, entry in sources.files.items()
                 if key[0] in {"bundle", "source", "pool", "weights"}}
     for name in ("fmri421", "targets", "run_index", "start_tr"):
-        required[("bundle", "data/windows/" + name + ".npy")] = plan.pre["input_cache_sha256"][name + ".npy"]
+        required[("bundle", "data/windows/" + name + ".npy")] = plan.input_cache_sha256[name + ".npy"]
     for row in rows:
         rel = row["relative"]
         required[("source", "scores/" + rel + "/predictions.npz")] = row["prediction_sha256"]

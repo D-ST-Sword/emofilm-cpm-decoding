@@ -97,7 +97,8 @@ def pilot_fixture(root):
             sources.add(name, rel)
     fixture = SimpleNamespace(
         args=SimpleNamespace(pilot_report=pilot / "replay_status.json"), roots=roots, registry=registry,
-        plan=SimpleNamespace(rows=rows, pre=dict(input_cache_sha256=cache)), inventory=sources.inventory(),
+        plan=SimpleNamespace(rows=rows, pre=dict(input_cache_sha256=cache),
+                             input_cache_sha256=cache.copy()), inventory=sources.inventory(),
         report=dict(status="PILOT_PASS", mode="pilot", encoder_contract={"test": 1}, inventory_folds=600,
                     selected_folds=5, folds_processed=5, folds_inferred=5, folds_reused=0, changed_sources=[],
                     encoder_inference=True, neural_training=False, readout_refitting=False,
@@ -448,6 +449,20 @@ class ReconstructionTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "pilot output hashes"):
                     reuse_fixture(fixture)
 
+    def test_pilot_inventory_binds_current_not_historical_input_hashes(self):
+        with tempfile.TemporaryDirectory() as d:
+            fixture = pilot_fixture(Path(d))
+            fixture.plan.pre['input_cache_sha256']['fmri421.npy'] = 'a' * 64
+            rows = io.select_rows(fixture.plan.rows, 'pilot')
+            with patch('emofilm_cpm.artifacts.published_groups', return_value=fixture.registry):
+                sources = io.Sources(fixture.roots)
+            encoders.validate_pilot_inventory(fixture.inventory, sources, fixture.plan, rows)
+            entry = next(e for e in fixture.inventory['files']
+                         if e['root'] == 'bundle' and e['path'] == 'data/windows/fmri421.npy')
+            entry['sha256'] = fixture.plan.pre['input_cache_sha256']['fmri421.npy']
+            with self.assertRaisesRegex(ValueError, 'Pilot source hash differs'):
+                encoders.validate_pilot_inventory(fixture.inventory, sources, fixture.plan, rows)
+
     def test_pilot_reuse_requires_source_coverage(self):
         for missing in ("all", "preflight.json", "fmri421.npy", "best_model.pt", "predictions.npz"):
             with self.subTest(missing=missing), tempfile.TemporaryDirectory() as d:
@@ -501,7 +516,8 @@ class ReconstructionTests(unittest.TestCase):
             baseline = encoders.contract(args)
             self.assertEqual(set(baseline["code_sha256"]), set(io.RUNTIME_MODULES))
             original_sha = io.sha
-            for name in ("_model_definitions.py", "_scoring_definitions.py", "_reconstruction_io.py", "artifacts.py"):
+            for name in ("_model_definitions.py", "_scoring_definitions.py", "_reconstruction_io.py", "artifacts.py",
+                         "prepared_bundle.py", "upstream.py", "upstream_inputs.json", "upstream_prepare.py"):
                 with self.subTest(name=name), patch.object(io, "sha", side_effect=lambda p: "0" * 64 if Path(p).name == name else original_sha(p)):
                     self.assertNotEqual(encoders.contract(args), baseline)
         root = Path(io.__file__).parent

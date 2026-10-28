@@ -142,8 +142,10 @@ def expected_outputs(verified_ids):
 def preflight(bundle, verified_root, output, atol=0.0, rtol=0.0):
     require(all(math.isfinite(v) and v >= 0 for v in (atol, rtol)), "Invalid numerical tolerance")
     require(bundle.is_dir() and verified_root.is_dir(), "Missing canonical root")
-    verify_tree(bundle, group='prepared')
+    verified = verify_tree(bundle, group='prepared')
     verify_tree(verified_root, group='physiology')
+    from .prepared_bundle import training_release
+    canonical = training_release(bundle, verified)
     versions = {name: importlib.metadata.version(name) for name in PACKAGES}
     require(versions == PACKAGES, "Use the pinned CPU environment; package versions differ")
     hashes = {}
@@ -154,6 +156,16 @@ def preflight(bundle, verified_root, output, atol=0.0, rtol=0.0):
             hashes[key] = snapshot(path)
         return hashes[key]
 
+    record(checked_file(bundle, 'artifacts.json'))
+    release_path = checked_file(bundle, 'manifests/release_sha256.json')
+    release_entry = next(r for r in verified['files'] if r['path'] == 'manifests/release_sha256.json')
+    require(all(record(release_path)[k] == release_entry[k] for k in ('bytes', 'sha256')),
+            'Prepared release changed after verification')
+    release = json.loads(release_path.read_text())
+    if verified['version'] == 2:
+        for name in ('reference/artifacts.json', 'reference/manifests/release_sha256.json'):
+            record(checked_file(bundle, name))
+
     portable = None
     if (verified_root / PORTABLE_MANIFEST).exists():
         seal_path = checked_file(verified_root, PORTABLE_MANIFEST)
@@ -162,6 +174,8 @@ def preflight(bundle, verified_root, output, atol=0.0, rtol=0.0):
         require(portable["schema_version"] == 1 and portable["source_hashes"] == SOURCE_HASHES,
                 "Unrecognized physiology release")
         seal = portable["bundle_files"]
+        require(all(canonical.get(name) == entry for name, entry in seal.items()),
+                "Physiology training-input release mismatch")
         reference_root = verified_root / "reference"
     else:
         seal_path = checked_file(bundle, "manifests/release_sha256.json")
@@ -172,8 +186,9 @@ def preflight(bundle, verified_root, output, atol=0.0, rtol=0.0):
     def released(relative):
         path = checked_file(bundle, relative)
         actual = record(path)
-        expected = seal.get(relative)
-        require(expected is not None and all(actual[k] == expected[k] for k in ("bytes", "sha256")),
+        expected = release.get(relative)
+        require(relative in seal and expected is not None
+                and all(actual[k] == expected[k] for k in ("bytes", "sha256")),
                 "Release mismatch/missing entry: " + relative)
         return path
 

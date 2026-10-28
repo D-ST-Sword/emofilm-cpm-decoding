@@ -153,8 +153,10 @@ fitting procedure.
 
 ## Workflow coverage
 
-MRI preprocessing, ROI extraction, and recovery of movie timing from hardware
-triggers precede the prepared inputs used here. The reproduction workflows
+MRI preprocessing is provided by the dataset authors. The
+[upstream workflow](UPSTREAM.md) extracts ROI signals from those derivatives,
+recovers movie timing where needed and assembles verified analysis inputs.
+The reproduction workflows
 cover neural inference from existing weights, spatial association and clustering,
 behavioral Ridge regression, reconstruction, component-pool comparisons,
 residual analysis, and physiology analyses.

@@ -90,7 +90,9 @@ target-excluded reconstruction, component-pool comparisons, spatial profiles,
 clustering, behavioral reconstruction, residual analysis, and peripheral
 physiology. Each analysis has a specified seed set and input manifest.
 
-MRI preprocessing and ROI extraction precede these workflows. Neural inference
+The [upstream preparation workflow](docs/UPSTREAM.md) extracts ROI signals from
+the dataset's preprocessed MNI BOLD derivatives and constructs aligned inputs.
+MRI preprocessing from raw images is provided by the dataset authors. Neural inference
 uses existing model weights; the behavioral and physiology workflows also fit
 the statistical Ridge models described in the guide. Figure-generation scripts
 are not included at present.

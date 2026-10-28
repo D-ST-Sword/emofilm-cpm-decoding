@@ -131,7 +131,7 @@ def validate_metadata(metadata, folder, context):
             "Archived model/trainer provenance mismatch")
     require(metadata["config_sha256"] == PROTOCOL_SHA, "Protocol mismatch")
     require(metadata["fold_hashes"] == context["folds"][subject], "LOSO fold provenance mismatch")
-    hashes = {name: context["release"]["data/windows/" + name]["sha256"]
+    hashes = {name: context["training_release"]["data/windows/" + name]["sha256"]
               for name in ("fmri421.npy", "targets.npy", "run_index.npy", "start_tr.npy")}
     require(metadata["input_cache_sha256"] == hashes, "Noncanonical window cache")
     target = task["target_component"]
@@ -246,6 +246,21 @@ def route_rows(pack, context, seed=None, allow_partial=False):
     return rows, expected
 
 
+def select_route_rows(rows, coverage=False, max_folds=None):
+    if coverage:
+        variants = {}
+        for row in sorted(rows, key=lambda item: item['folder']):
+            metadata = row['metadata']
+            task = metadata['task']
+            key = (task['n_rois'], task['target_component'], task['use_skip'], metadata['policy_sha256'])
+            variants.setdefault(key, row)
+        selected = list(variants.values())
+        require(max_folds is None or max_folds >= len(selected),
+                '--max-folds would truncate route variant coverage')
+        return selected
+    return rows[:max_folds] if max_folds else rows
+
+
 def write_route_summaries(results, main_replay, output):
     """Use fresh Feeling comparators; preserve 12/16-contrast Holm families."""
     import pandas as pd
@@ -312,6 +327,7 @@ def write_route_summaries(results, main_replay, output):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     add_arguments(parser)
+    parser.add_argument('--coverage', action='store_true', help='Pilot: one fold per ROI/target/skip route/policy revision')
     parser.add_argument('--seed', type=int, choices=REFERENCE_SEEDS)
     parser.add_argument('--main-replay', type=Path, help='Fresh complete main replay for Feeling comparators and original Holm families')
     args = parser.parse_args(argv)
@@ -322,13 +338,15 @@ def main(argv=None):
     output = fresh_output(args.output, *inputs)
     context = bundle_context(args.bundle)
     rows, expected = route_rows(pack, context, args.seed, args.allow_partial)
-    selected = rows[:args.max_folds] if args.max_folds else rows
+    selected = select_route_rows(rows, args.coverage, args.max_folds)
     configure_threads(args.threads)
     import torch
     from ._route_definitions import ComponentRouteModel
     from .metrics import metrics_from_arrays
     receipt = dict(status='RUNNING', neural_training=False, reference_seeds=list(REFERENCE_SEEDS), excluded_seed=123,
-        selected_folds=len(selected), expected_folds=len(expected), all_reference_routes_replayed=False,
+        selected_folds=len(selected), expected_folds=len(expected), available_folds=len(rows),
+        selection='variant_coverage' if args.coverage else 'explicit_limit' if args.max_folds else 'inventory',
+        all_reference_routes_replayed=False,
         full_route_comparisons=False, device='cpu', dtype='float32', batch_size=128, tolerances=TOLERANCES,
         inventory_sha256=pack.sha256, results=[])
     output.mkdir(parents=True, exist_ok=False)

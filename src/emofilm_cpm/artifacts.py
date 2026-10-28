@@ -110,6 +110,11 @@ def read_manifest(root, *, manifest_path=None, manifest_sha256=None, group=None)
 
 
 def verify_tree(root, *, manifest_path=None, manifest_sha256=None, group=None):
+    path = Path(manifest_path) if manifest_path is not None else Path(root) / 'artifacts.json'
+    candidate = json.loads(path.read_text()) if path.is_file() else None
+    if isinstance(candidate, dict) and candidate.get('version') == 2:
+        from .prepared_bundle import verify_regenerated
+        return verify_regenerated(root, path, manifest_sha256=manifest_sha256, group=group)
     record = read_manifest(root, manifest_path=manifest_path,
                            manifest_sha256=manifest_sha256, group=group)
     verify(root, record['files'])

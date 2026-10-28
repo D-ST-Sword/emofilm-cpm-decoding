@@ -8,8 +8,8 @@
     },
     {
       "path": ".github/workflows/verify.yml",
-      "bytes": 1772,
-      "sha256": "bb824ec49f72853d5e94142aefbd630914ae45b1ae078dc6d7938fd49b38748b"
+      "bytes": 1768,
+      "sha256": "7f0dead216fa6ef8085fbdfb16331d0afbc375177e60e9857ee703b5324d07ea"
     },
     {
       "path": ".gitignore",
@@ -23,13 +23,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 4607,
-      "sha256": "466bd3a06f5fe442471e014ab902ef4e5f19c0dc61748fc510b057f793018a40"
+      "bytes": 4774,
+      "sha256": "1b16397e9c4f4bc1894cad416e0df2b6a6b23b8ff01ac112a474322ffec2960a"
     },
     {
       "path": "docs/ANALYSES.md",
-      "bytes": 9638,
-      "sha256": "c5dd10a817524165905b0f5e71367baa90993f32c2413d0f5f760a808feb068b"
+      "bytes": 9723,
+      "sha256": "b712a2bb13d23835835fcfedf70c18d476eeaaa4c243614eb2a437efc3a84730"
     },
     {
       "path": "docs/DATA_AND_ACCESS.md",
@@ -38,8 +38,13 @@
     },
     {
       "path": "docs/REPRODUCE.md",
-      "bytes": 11263,
-      "sha256": "4511fd47dba2f9a33664fc8093beb87cf407ae71fa7cbe4f1c11687438554079"
+      "bytes": 12002,
+      "sha256": "9f0fddd45eb47b3ef9f9466ba9bb5862afc12eff5920d98cbb96477d9dbef5f2"
+    },
+    {
+      "path": "docs/UPSTREAM.md",
+      "bytes": 6768,
+      "sha256": "268b1318ccbf05f94261388bd27e1d3703190c673ad205aeb76b6b3506f72257"
     },
     {
       "path": "docs/VERIFICATION.md",
@@ -83,8 +88,8 @@
     },
     {
       "path": "pyproject.toml",
-      "bytes": 628,
-      "sha256": "2a658a88bf170d6c95692e4aea26b58e235c5a071759193387aa9c3a5599186a"
+      "bytes": 701,
+      "sha256": "824493638eb34c23f1cd2995cbd1652daf7b3b0f97a07d7f5e0153ea0609b8a9"
     },
     {
       "path": "reference/columns.json",
@@ -232,6 +237,11 @@
       "sha256": "f78398e9c3dadb9bfb68894bd46f162381e715a436446a1e1ca6bd5cb0d7b35b"
     },
     {
+      "path": "requirements-upstream.txt",
+      "bytes": 64,
+      "sha256": "61f75b253efd60ba183881afe66417c6e621e7265014f7c06f7b031c646b071a"
+    },
+    {
       "path": "requirements-verification.txt",
       "bytes": 136,
       "sha256": "d07f9d1a43ab8d33276a48de3c2fca2815e47e54df6fc0b7fdb77bda83c750ac"
@@ -288,8 +298,8 @@
     },
     {
       "path": "src/emofilm_cpm/_reconstruction_io.py",
-      "bytes": 24056,
-      "sha256": "3efc527bae6ef1cd2e3a395afcb7cc315bcc16af0c8e9a2dca43bf7c9d05d9e6"
+      "bytes": 25124,
+      "sha256": "f06b111e6d319e43daa6f77e51312111588f10f6c66184ce059814787790f62a"
     },
     {
       "path": "src/emofilm_cpm/_reconstruction_kernels.py",
@@ -323,8 +333,8 @@
     },
     {
       "path": "src/emofilm_cpm/artifacts.py",
-      "bytes": 10155,
-      "sha256": "ae57c87df10dfcf6999bff5af4a7f2d50063dc44c00e45cd545455e330ef7d01"
+      "bytes": 10541,
+      "sha256": "cea7ebad5ad0e454fa0f0ab4d675501db60e06ae438ff2aa0c537dde1df2df64"
     },
     {
       "path": "src/emofilm_cpm/component_pool.py",
@@ -358,8 +368,13 @@
     },
     {
       "path": "src/emofilm_cpm/physiology_analysis.py",
-      "bytes": 31067,
-      "sha256": "df242b476d2f936a7ab0cfdbab5c9253f9728030dd178dcaeab2b5f691995257"
+      "bytes": 31966,
+      "sha256": "91628066546d01501f2a6085902c86fd06d7540751de6fde0099415cf61232cf"
+    },
+    {
+      "path": "src/emofilm_cpm/prepared_bundle.py",
+      "bytes": 10783,
+      "sha256": "2b02f9b6589b9eeb8944a9341949b0e2eac4324f4791f1d70a5bc40ed7767de6"
     },
     {
       "path": "src/emofilm_cpm/reconstruction.py",
@@ -368,8 +383,8 @@
     },
     {
       "path": "src/emofilm_cpm/reconstruction_encoders.py",
-      "bytes": 15599,
-      "sha256": "9f2109256384cd4f3d23f72aa14f45bc87c7b95f38861a54f37e722d1bb24412"
+      "bytes": 15592,
+      "sha256": "11e6332fb0818b658ae9af9e0b46e528582f45ae596c12b390632ffea7f94e0c"
     },
     {
       "path": "src/emofilm_cpm/reference.py",
@@ -388,18 +403,18 @@
     },
     {
       "path": "src/emofilm_cpm/replay_main.py",
-      "bytes": 26669,
-      "sha256": "4aacf057ff468a7787c6acc27fe4973bc5cc04bb1c8e1d8806383685fcd38e83"
+      "bytes": 27103,
+      "sha256": "30dc07970cd760ea489cf93d2e6ffb3477ff7ff83fc5037ad7d308f92b8ebf6e"
     },
     {
       "path": "src/emofilm_cpm/replay_matched.py",
-      "bytes": 18125,
-      "sha256": "f827c00b3e2b53879cfb8b56f58b821c104093a4ac2fb40f86f414a9513d81f1"
+      "bytes": 18572,
+      "sha256": "b9b16dc4b78352825cd2fe6c7add7c844ae56689758c4a4a32804e515e712711"
     },
     {
       "path": "src/emofilm_cpm/replay_routes.py",
-      "bytes": 20719,
-      "sha256": "ec682055e05554d2bab29fe8a8d552a5a46642e6749a45ee46013d512ba9f3a9"
+      "bytes": 21648,
+      "sha256": "4b58106124ccb89424ca0ec0102a45763b1d4a1ffbc5f90a023b535124779400"
     },
     {
       "path": "src/emofilm_cpm/residual.py",
@@ -417,9 +432,34 @@
       "sha256": "f414604fdacda3e1a1559290a6eed00312a600f844b40e3a51db523e7a3e5f4c"
     },
     {
+      "path": "src/emofilm_cpm/upstream.py",
+      "bytes": 12514,
+      "sha256": "23dfe953bb46cdb2d4d1dd3f9b7e9718ee312f500b94c1b1d24d2a3b67d72073"
+    },
+    {
+      "path": "src/emofilm_cpm/upstream_clocks.py",
+      "bytes": 12828,
+      "sha256": "b91487ecd26434111f7b917602429ad03e5194acc4c3f508fbd0d83e71376b60"
+    },
+    {
+      "path": "src/emofilm_cpm/upstream_inputs.json",
+      "bytes": 466685,
+      "sha256": "f32aab2ced3314c44b64931af1e35039b429e74949c24740374731d19172b230"
+    },
+    {
+      "path": "src/emofilm_cpm/upstream_prepare.py",
+      "bytes": 15794,
+      "sha256": "72ff273fae779b6441747c6919169406d27968abcbb48cccb5b293e5cc2db1dd"
+    },
+    {
+      "path": "src/emofilm_cpm/upstream_roi.py",
+      "bytes": 13417,
+      "sha256": "5cfd158fa9914c6cc7fbd71d3817febd279756d7079cf81365edf8c49505a6db"
+    },
+    {
       "path": "tests/check_installed_registry.py",
-      "bytes": 1633,
-      "sha256": "e178b35d81d587a0df761a84edefb7e3eee220bb0db31407fb438d3d416c5e9e"
+      "bytes": 1854,
+      "sha256": "f5f60e399ba02ffc4a49a70c355e43e97468b711236f08142773b92da5286645"
     },
     {
       "path": "tests/release_fixtures.py",
@@ -437,6 +477,11 @@
       "sha256": "4ecc126555ebf43922eaca698d2644feb3e5a5a8a8caf41982cacceb435a6d15"
     },
     {
+      "path": "tests/test_downstream_prepared.py",
+      "bytes": 4154,
+      "sha256": "ba8ec3e22992b3a27c65d9554384283083b4f7def29e2230f82dc6aacd88857b"
+    },
+    {
       "path": "tests/test_input_versions.py",
       "bytes": 7602,
       "sha256": "72b97053b97279e271dc4b5bb6876a22eddf2a4aa007d681999a0ea987a2bec1"
@@ -448,8 +493,8 @@
     },
     {
       "path": "tests/test_neural_replay.py",
-      "bytes": 16325,
-      "sha256": "5ec613e7441902d5b5f2cd87d31b772c01479e8bd3c391a5fe0d485c950dd298"
+      "bytes": 20565,
+      "sha256": "c85fe600ecc7f9919ee5d86df1a0457395277df70b9c158e94ef9c8910799ca6"
     },
     {
       "path": "tests/test_physiology_pipeline.py",
@@ -457,9 +502,14 @@
       "sha256": "2080e9d4ca15994cdfbe887a7b72d53f2c15d413885be5551525355fb4c54528"
     },
     {
+      "path": "tests/test_prepared_bundle.py",
+      "bytes": 28479,
+      "sha256": "e067d2a536ea5e5e8b44af1c3a302a71a94837a6b116084b2323c0b4f705995f"
+    },
+    {
       "path": "tests/test_reconstruction_pipeline.py",
-      "bytes": 33151,
-      "sha256": "2ae9d373c4abc1b2d9f35cad0ee1dbd67ccc1d5d5fde4da279ac415d6fd94469"
+      "bytes": 34299,
+      "sha256": "4c3b02225a3640d356a15cf55dcadc4c9e9cc54cdd14258fd976c72f0df3b440"
     },
     {
       "path": "tests/test_reconstruction_statistics.py",
@@ -480,6 +530,26 @@
       "path": "tests/test_residual_pipeline.py",
       "bytes": 1359,
       "sha256": "3d50b1afc2e22f51d717f273ec7066af7061aa633d0d4ffd80b3ebd85f1cff61"
+    },
+    {
+      "path": "tests/test_upstream.py",
+      "bytes": 3667,
+      "sha256": "aeb8655643cf5bbf9f79b7965de6a8fe3ebd09ac0f0b36bf1945a47a3896c8ff"
+    },
+    {
+      "path": "tests/test_upstream_clocks.py",
+      "bytes": 15950,
+      "sha256": "434e8796e27560b141a5086d8f911c1b487f30a9bd5795c459772e59657b1ad9"
+    },
+    {
+      "path": "tests/test_upstream_prepare.py",
+      "bytes": 26509,
+      "sha256": "7fdf5514f87920fb26716923c109cdbc2bc60f456dc683d78a1cafd466d418e1"
+    },
+    {
+      "path": "tests/test_upstream_roi.py",
+      "bytes": 16657,
+      "sha256": "1ae5cf9f65afa9df9a109502624441c8995390119ba91f10663f29ab8ca557eb"
     }
   ]
 }

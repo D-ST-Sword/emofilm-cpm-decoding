@@ -4,7 +4,8 @@ This guide describes how to run the analyses on the 399 participant-film runs
 used in the study. The workflows start from prepared 421-ROI time series and
 aligned ratings, or from saved model outputs. Neural predictions are generated
 from pretrained weights; statistical models are refitted where specified.
-MRI preprocessing and ROI extraction precede these steps.
+The [upstream workflow](UPSTREAM.md) covers ROI extraction and input preparation
+from the dataset's preprocessed MNI BOLD derivatives.
 
 The pretrained weights have not yet been uploaded because of their size.
 Prepared data and prediction arrays are also stored separately. Sections 1 and 3
@@ -74,6 +75,13 @@ included in the installed package and matches `provenance/input_packs.json`.
 Moving an intact input group is supported. A custom manifest path must contain
 an unchanged copy of a published manifest; supplying a checksum does not
 register a new input version. These checks also apply to pilot and partial runs.
+
+Regenerated upstream arrays enter these same workflows through the
+[input assembly step](UPSTREAM.md#assemble-inputs-for-inference-and-analysis).
+Its version-2 prepared pack contains the new arrays and authenticated release
+references; the verifier checks their numerical equivalence and exact window
+and split identities before use. Use that assembled directory as `--bundle`.
+The weight packs and their release checks remain unchanged.
 
 The examples write results to the sibling directory `../emofilm-runs`, keeping
 inputs and outputs separate. Each analysis requires a new output directory and
@@ -148,6 +156,9 @@ and 456. The main inference results supply the corresponding Feeling
 comparators. Together, they produce the 2,880-row route table, participant and
 seed summaries, and Holm-adjusted route and skip-gain comparisons. Seed 123 is
 excluded from this analysis because its other-component results are incomplete.
+For a short inference check, add `--coverage` and omit `--main-replay`. This
+selects one fold per ROI, target, skip route and recorded training-policy
+variant; it does not produce the full participant-level summary tables.
 
 ## 7. Matched-temporal cortical/subcortical readouts
 

@@ -66,6 +66,19 @@ def compare(p, saved):
             'rmse_per_saved_sd': float(np.sqrt(np.mean(delta**2)) / max(saved.std(), 1e-12))}
 
 
+def current_subcortical(cached, arrays, ids, regenerated=False):
+    current = arrays['fmri421'][ids, :, 400:421]
+    require(np.array_equal(cached['window_ids'], ids)
+            and np.array_equal(cached['y'], arrays['targets'][ids, :, 25:32])
+            and cached['S'].shape == current.shape
+            and cached['S'].dtype == current.dtype
+            and np.isfinite(current).all() and np.isfinite(cached['S']).all()
+            and (np.allclose(cached['S'], current, atol=1e-5, rtol=0) if regenerated
+                 else np.array_equal(cached['S'], current)),
+            'Cached features/labels/IDs mismatch')
+    return current
+
+
 def write_matched_summaries(frame, output):
     """Preserve the original participant bootstrap and two-contrast Holm family."""
     from itertools import product
@@ -145,7 +158,7 @@ def main(argv=None):
                'neural_training': False, 'source_contract_sha256': contract,
                'dtype': 'CPU float32', 'tolerances': {'mean_r_absolute': 1e-4, 'rmse_per_saved_sd': .005},
                'results': [], 'inventory_sha256': pack.sha256,
-               'calibration': 'original cached validation C and saved scaler; fresh test C only'}
+               'calibration': 'original validation features and saved scalers; current test C and S'}
     score_rows = []
     (args.output / 'status.json').write_text(json.dumps(receipt, indent=2) + '\n')
     try:
@@ -177,11 +190,9 @@ def main(argv=None):
                 cached = {key: z[key].copy() for key in z.files}
             with np.load(features_dir / 'validation.npz') as z:
                 calibration = {key: z[key].copy() for key in z.files}
-            for data, split in [(cached, 'test'), (calibration, 'validation')]:
-                if (not np.array_equal(data['window_ids'], ids[split])
-                        or not np.array_equal(data['y'], arrays['targets'][ids[split], :, 25:32])
-                        or not np.array_equal(data['S'], arrays['fmri421'][ids[split], :, 400:421])):
-                    raise ValueError('Cached features/labels/IDs mismatch')
+            regenerated = context['prepared_version'] == 2
+            s = current_subcortical(cached, arrays, ids['test'], regenerated=regenerated)
+            current_subcortical(calibration, arrays, ids['validation'], regenerated=regenerated)
             model, _, _, _, metadata = checked_model(pack, row['source_path'], context)
             require(metadata['task']['seed'] == row['seed'] and metadata['test_subject'] == row['subject']
                     and metadata['task']['n_rois'] == 400
@@ -218,7 +229,7 @@ def main(argv=None):
                         or head_record['n_calibration_windows'] != len(ids['validation'])):
                     raise ValueError('Readout fitted to wrong subject')
                 x_saved = cached[arm] if arm != 'CS' else np.concatenate([cached['C'], cached['S']], axis=-1)
-                x_new = c if arm == 'C' else cached['S'] if arm == 'S' else np.concatenate([c, cached['S']], axis=-1)
+                x_new = c if arm == 'C' else s if arm == 'S' else np.concatenate([c, s], axis=-1)
                 x_cal = calibration[arm] if arm != 'CS' else np.concatenate([calibration['C'], calibration['S']], axis=-1)
                 with np.load(folder / 'scaler.npz') as z:
                     mean, scale = z['mean'].copy(), z['scale'].copy()

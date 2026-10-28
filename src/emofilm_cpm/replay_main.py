@@ -169,12 +169,16 @@ def export_inventory(inventory, references):
 
 def bundle_context(bundle, arrays=True):
     from .artifacts import verify_tree
+    from .prepared_bundle import training_release
     bundle = Path(bundle).resolve(strict=True)
-    verify_tree(bundle, group='prepared')
+    verified = verify_tree(bundle, group='prepared')
     release_path = bundle / 'manifests/release_sha256.json'
-    require(digest(release_path) == RELEASE_SHA, 'Unreviewed prepared-input release')
+    release_sha = (RELEASE_SHA if verified['version'] == 1 else
+                   next(r['sha256'] for r in verified['files'] if r['path'] == 'manifests/release_sha256.json'))
+    require(digest(release_path) == release_sha, 'Unreviewed prepared-input release')
     release = read_json(release_path)
-    checks = {'manifests/release_sha256.json': RELEASE_SHA}
+    checks = {'manifests/release_sha256.json': release_sha,
+              'artifacts.json': digest(bundle / 'artifacts.json')}
     def checked(name):
         path = local_path(bundle, name)
         expected = release[name]['sha256']
@@ -194,7 +198,9 @@ def bundle_context(bundle, arrays=True):
             'Not the canonical 30 participant identities')
     tasks = read_json(checked('manifests/tasks_initial4.json'))
     context = dict(bundle=bundle, release=release, cfg=cfg['training'], subjects=subjects,
-                   folds=folds, tasks=tasks, checks=checks)
+                   folds=folds, tasks=tasks, checks=checks,
+                   training_release=training_release(bundle, verified),
+                   prepared_version=verified['version'])
     if not arrays:
         return context
     data = {n: np.load(checked('data/windows/' + n + '.npy'), mmap_mode='r', allow_pickle=False)

@@ -9,11 +9,14 @@ import tempfile
 def main():
     target, documented = (Path(value).resolve() for value in sys.argv[1:])
     sys.path.insert(0, str(target))
-    from emofilm_cpm import __version__, artifacts
+    from emofilm_cpm import __version__, artifacts, prepared_bundle, upstream
 
     assert Path(artifacts.__file__).resolve().is_relative_to(target)
     assert __version__ == importlib.metadata.version('emofilm-cpm-decoding')
     assert artifacts.published_groups() == json.loads(documented.read_text())['groups']
+    assert Path(upstream.__file__).resolve().is_relative_to(target)
+    assert Path(prepared_bundle.__file__).resolve().is_relative_to(target)
+    assert len(upstream.registry()['runs']) == 399
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         (root / 'x').write_text('synthetic')

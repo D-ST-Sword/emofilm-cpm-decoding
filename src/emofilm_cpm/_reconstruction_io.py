@@ -34,6 +34,8 @@ RUNTIME_MODULES = (
     "__init__.py", "artifacts.py", "input_packs.json", "_model_definitions.py", "_scoring_definitions.py",
     "_reconstruction_io.py", "_reconstruction_kernels.py", "_reconstruction_models.py",
     "_pool_kernels.py", "reconstruction.py", "reconstruction_encoders.py", "component_pool.py",
+    "prepared_bundle.py", "upstream.py", "upstream_inputs.json", "upstream_prepare.py",
+    "upstream_clocks.py", "upstream_roi.py", "alignment.py", "_alignment_definitions.py", "_analysis_common.py",
 )
 
 
@@ -78,6 +80,7 @@ class Sources:
         self.roots = {k: Path(v).resolve(strict=True) for k, v in roots.items() if v is not None}
         self.files, self.manifest, self.manifest_roots = {}, {}, set()
         self.auto_manifests = {}
+        self.verified_manifests = {}
         self.manifest_path, self.manifest_sha256 = manifest, manifest_sha256
         require(bool(manifest) == bool(manifest_sha256), "Manifest and trusted SHA must be supplied together")
         if manifest:
@@ -98,6 +101,7 @@ class Sources:
                         require(("prepared" if name == "bundle" else "reconstruction") == record["group"],
                                 "Input group differs from analysis role")
                         self.manifest_roots.add(name)
+                        self.verified_manifests[name] = (packed, record)
                         for entry in record["files"]:
                             path = checked_path(packed, entry["path"])
                             if directory in path.parents:
@@ -219,6 +223,15 @@ def preflight(sources):
     require(tasks == task_rows() and policy["readout_methods"] == list(METHODS)
             and policy["seeds"] == list(SEEDS) and policy["targets"] == list(GROUPS), "Protocol identity mismatch")
     release = sources.read("bundle", "manifests/release_sha256.json")
+    from .prepared_bundle import training_release
+    canonical_release = training_release(*sources.verified_manifests['bundle'])
+    expected_cache = {name: canonical_release['data/windows/' + name]['sha256']
+                      for name in ('fmri421.npy', 'targets.npy', 'run_index.npy', 'start_tr.npy')}
+    require(pre['input_cache_sha256'] == expected_cache, 'Historical input cache differs from training release')
+    input_cache = {name: release['data/windows/' + name]['sha256'] for name in expected_cache}
+    if sources.verified_manifests['bundle'][1]['version'] == 2:
+        sources.add('bundle', 'reference/artifacts.json')
+        sources.add('bundle', 'reference/manifests/release_sha256.json')
     for rel in ("manifests/runs.csv", "manifests/columns.json", "manifests/fold_window_hashes.json"):
         sources.add("bundle", rel, release[rel]["sha256"])
     runs = pd.read_csv(sources.path("bundle", "manifests/runs.csv"))
@@ -307,14 +320,15 @@ def preflight(sources):
     cfg = sources.read("bundle", "config/protocol.json", PROTOCOL_SHA)["training"]
     require(cfg["batch_size"] == 128 and policy["activation"] == "LeakyReLU" and policy["negative_slope"] == .01, "Wrong frozen execution policy")
     return SimpleNamespace(rows=rows, maps=maps, maps_record=maps_record, films=films, runs=runs,
-                           columns=columns, pre=pre, ids=ids, cfg=cfg, policy=policy)
+                           columns=columns, pre=pre, ids=ids, cfg=cfg, policy=policy,
+                           input_cache_sha256=input_cache)
 
 
 def input_arrays(sources, plan, stack, fmri=False):
     result = {}
     for name in ("targets", "run_index", "start_tr") + (("fmri421",) if fmri else ()):
         filename = name + ".npy"
-        path = sources.add("bundle", "data/windows/" + filename, plan.pre["input_cache_sha256"][filename])
+        path = sources.add("bundle", "data/windows/" + filename, plan.input_cache_sha256[filename])
         a = np.load(path, allow_pickle=False, mmap_mode="r")
         stack.callback(a._mmap.close)
         shape = (40253, 20, 50 if name == "targets" else 421) if name in ("targets", "fmri421") else (40253,)
@@ -414,7 +428,7 @@ def export_inventory(sources, plan):
     sources.add("pool", "readouts/fit_manifest.csv")
     for target in GROUPS:
         sources.add("pool", "readouts/" + target + ".npz", pool["models_sha256"][target + ".npz"])
-    for name, expected in plan.pre["input_cache_sha256"].items():
+    for name, expected in plan.input_cache_sha256.items():
         sources.add("bundle", "data/windows/" + name, expected)
     require(not sources.changed(), "Input changed during inventory")
     return {"files": [dict(source=str(sources.path(root, rel)), path=root + "/" + rel,

@@ -45,6 +45,7 @@ def route_metadata(policy_sha):
     context = dict(subjects=list(reference.SUBJECTS), folds={'sub-S01': {'test_subject': 'sub-S01'}},
                    release={'data/windows/' + n: {'sha256': 'a'*64}
                             for n in ('fmri421.npy', 'targets.npy', 'run_index.npy', 'start_tr.npy')})
+    context['training_release'] = copy.deepcopy(context['release'])
     aux = [c for c in routes.INDICES if c != 'appraisal']
     meta = dict(task=task, test_subject='sub-S01', policy=copy.deepcopy(policy), policy_sha256=policy_sha,
         code_sha256=routes.CODE_HASHES.copy(), engine_sha256=routes.ENGINE_HASH, config_sha256=main.PROTOCOL_SHA,
@@ -207,6 +208,70 @@ class NeuralReplayTests(unittest.TestCase):
             pack.data['rows'].append(pack.data['rows'][0])
             with self.assertRaisesRegex(ValueError, 'Duplicate'):
                 routes.route_rows(pack, context)
+
+    def test_route_training_hashes_are_not_replaced_by_current_input_hashes(self):
+        original, context = route_metadata(next(iter(routes.POLICIES)))
+        context['release']['data/windows/fmri421.npy']['sha256'] = 'b' * 64
+        folder = ANCHOR / 'synthetic' / original['task']['task_id'] / original['test_subject']
+        routes.validate_metadata(original, folder, context)
+        changed = copy.deepcopy(original)
+        changed['input_cache_sha256']['fmri421.npy'] = 'b' * 64
+        with self.assertRaisesRegex(ValueError, 'Noncanonical window cache'):
+            routes.validate_metadata(changed, folder, context)
+
+    def test_route_coverage_preserves_every_condition_and_policy_revision(self):
+        policies = list(routes.POLICIES)
+        rows = []
+        for roi in (400, 421):
+            for target in routes.TARGETS:
+                for skip in (False, True):
+                    for seed in (4, 456):
+                        for subject in ('sub-S01', 'sub-S02'):
+                            task = dict(n_rois=roi, target_component=target, use_skip=skip, seed=seed)
+                            policy = policies[1] if seed == 456 else policies[0]
+                            rows.append(dict(folder=f'{roi}/{target}/{skip}/{seed}/{subject}',
+                                             metadata=dict(task=task, policy_sha256=policy)))
+        def identity(row):
+            meta = row['metadata']
+            task = meta['task']
+            return task['n_rois'], task['target_component'], task['use_skip'], meta['policy_sha256']
+        selected = routes.select_route_rows(rows, coverage=True)
+        self.assertEqual(len(selected), 32)
+        self.assertEqual({identity(row) for row in selected}, {identity(row) for row in rows})
+        self.assertEqual(selected, routes.select_route_rows(rows[::-1], coverage=True))
+        self.assertEqual(selected, routes.select_route_rows(rows, coverage=True, max_folds=32))
+        self.assertEqual(rows[:3], routes.select_route_rows(rows, max_folds=3))
+        self.assertEqual(rows, routes.select_route_rows(rows))
+        with self.assertRaisesRegex(ValueError, 'truncate route variant coverage'):
+            routes.select_route_rows(rows, coverage=True, max_folds=31)
+
+    def test_matched_uses_current_subcortical_values_with_strict_coordinates(self):
+        ids = np.array([2, 0])
+        arrays = dict(fmri421=np.zeros((3, 20, 421), dtype=np.float32),
+                      targets=np.zeros((3, 20, 50), dtype=np.float32))
+        cached = dict(window_ids=ids.copy(), y=arrays['targets'][ids, :, 25:32].copy(),
+                      S=arrays['fmri421'][ids, :, 400:421].copy())
+        np.testing.assert_array_equal(matched.current_subcortical(cached, arrays, ids), cached['S'])
+        arrays['fmri421'][2, 3, 400] = 5e-6
+        with self.assertRaisesRegex(ValueError, 'Cached features/labels/IDs mismatch'):
+            matched.current_subcortical(cached, arrays, ids)
+        with self.assertRaisesRegex(ValueError, 'Cached features/labels/IDs mismatch'):
+            matched.current_subcortical(cached, arrays, ids, regenerated=False)
+        current = matched.current_subcortical(cached, arrays, ids, regenerated=True)
+        np.testing.assert_array_equal(current, arrays['fmri421'][ids, :, 400:421])
+        self.assertNotEqual(current[0, 3, 0], cached['S'][0, 3, 0])
+        for key, value in (('window_ids', ids[::-1]), ('y', cached['y'] + 1e-7),
+                           ('S', cached['S'].astype(np.float64)), ('S', cached['S'][:1])):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                matched.current_subcortical(dict(cached, **{key: value}), arrays, ids, regenerated=True)
+        for value in (2e-5, np.nan, np.inf):
+            arrays['fmri421'][2, 3, 400] = value
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                matched.current_subcortical(cached, arrays, ids, regenerated=True)
+        arrays['fmri421'][2, 3, 400] = 10000.
+        cached['S'][0, 3, 0] = 10000.01
+        with self.assertRaises(ValueError):
+            matched.current_subcortical(cached, arrays, ids, regenerated=True)
 
     def test_routes_all_variants_frozen_forward(self):
         for roi in (400, 421):
