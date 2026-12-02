@@ -99,7 +99,10 @@ are not included at present.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE.txt). External
-datasets and atlases retain their original licenses. See
+Copyright (c) 2026 Jiahao Qin and contributors.
+
+This project is licensed under the [GNU General Public License version 3
+only](LICENSE.txt) (`GPL-3.0-only`). External datasets and atlases retain their
+original licenses. See
 [data and model access](docs/DATA_AND_ACCESS.md) for information about inputs
 and pretrained weights, which are distributed separately.

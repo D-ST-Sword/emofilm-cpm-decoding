@@ -43,8 +43,9 @@ original experiments; the workflows use the directories specified at runtime.
 
 ## Repository access and licensing
 
-The repository remains private and is licensed under the
-[MIT License](../LICENSE.txt). External datasets and atlases retain their
+The repository is publicly available and is licensed under the
+[GNU General Public License version 3 only](../LICENSE.txt) (`GPL-3.0-only`).
+External datasets and atlases retain their
 original licenses. The repository license does not change the terms for
 separately distributed datasets or other third-party materials.
 
