@@ -1,0 +1,6 @@
+"key","label","cpm_heads","feature_loss","additive_skip","implementation","mean_r","sd_seed_means"
+"full_cpm","Full CPM",5,TRUE,TRUE,"AblationDecoder(all five groups, skip)",0.722104679080518,0.00286517592242392
+"flat_skip","Flat + direct",1,TRUE,TRUE,"FlatDecoder(all 37 features, skip)",0.711357157805224,0.00303045832083959
+"flat_noskip","Flat - direct",1,TRUE,FALSE,"FlatDecoder(all 37 features, no skip)",0.585686846251785,0.0214219751244262
+"emotion_only","Emotion only",0,FALSE,NA,"EmotionOnly: encoder -> EmotionHead",0.687962428164646,0.0126121453996527
+"hierarchical_noskip","Hierarchical - direct",5,TRUE,FALSE,"AblationDecoder(all five groups, no skip)",0.685160475528937,0.00328549220810538

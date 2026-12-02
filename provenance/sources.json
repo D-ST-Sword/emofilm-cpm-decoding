@@ -77,133 +77,133 @@
       "sha256": "22f582220c8fe918827e746b8fa848a7bcefab3945726a293347714edfb4f8df"
     },
     {
-      "path": "reference/main/fold_metrics.csv",
+      "path": "reference/legacy399/main/fold_metrics.csv",
       "source": "alignment_recompute_2026-10-15/deployment_autodl_2026-10-15/seed_expansion_2026-10-15/summary_10seeds/fold_metrics.csv",
       "source_sha256": "656e3eae0b19aed8a0aa921c240ad09c69d89f079a568d861b9625aab51acaa5",
       "sha256": "656e3eae0b19aed8a0aa921c240ad09c69d89f079a568d861b9625aab51acaa5",
       "extraction": "byte-exact CSV"
     },
     {
-      "path": "reference/main/seed_metrics.csv",
+      "path": "reference/legacy399/main/seed_metrics.csv",
       "source": "alignment_recompute_2026-10-15/deployment_autodl_2026-10-15/seed_expansion_2026-10-15/summary_10seeds/seed_metrics.csv",
       "source_sha256": "8384229caf534684dedebc326f4e35d2eb18bb1e37b234f8db8385e4f019e3a4",
       "sha256": "8384229caf534684dedebc326f4e35d2eb18bb1e37b234f8db8385e4f019e3a4",
       "extraction": "byte-exact CSV"
     },
     {
-      "path": "reference/main/subject_metrics.csv",
+      "path": "reference/legacy399/main/subject_metrics.csv",
       "source": "alignment_recompute_2026-10-15/deployment_autodl_2026-10-15/seed_expansion_2026-10-15/summary_10seeds/subject_metrics.csv",
       "source_sha256": "a3ab6ede0ae2dfeeb039fbde2bf7b27bcaa1996656bbb438772b8eaafc54185d",
       "sha256": "a3ab6ede0ae2dfeeb039fbde2bf7b27bcaa1996656bbb438772b8eaafc54185d",
       "extraction": "byte-exact CSV"
     },
     {
-      "path": "reference/main/condition_summary.csv",
+      "path": "reference/legacy399/main/condition_summary.csv",
       "source": "alignment_recompute_2026-10-15/deployment_autodl_2026-10-15/seed_expansion_2026-10-15/summary_10seeds/condition_summary.csv",
       "source_sha256": "c68c0cbeeebb9421457bed8b6a886bbc9866a873519c3a820a1443b42184801c",
       "sha256": "c68c0cbeeebb9421457bed8b6a886bbc9866a873519c3a820a1443b42184801c",
       "extraction": "byte-exact CSV"
     },
     {
-      "path": "reference/main/paired_comparisons.csv",
+      "path": "reference/legacy399/main/paired_comparisons.csv",
       "source": "alignment_recompute_2026-10-15/deployment_autodl_2026-10-15/seed_expansion_2026-10-15/summary_10seeds/paired_comparisons.csv",
       "source_sha256": "16238a79a3bd4423c3c2a34fdccdbf64b85e5402b7486807dc72f3a492a38396",
       "sha256": "16238a79a3bd4423c3c2a34fdccdbf64b85e5402b7486807dc72f3a492a38396",
       "extraction": "byte-exact CSV"
     },
     {
-      "path": "reference/routes/fold_metrics_complete4.csv",
+      "path": "reference/legacy399/routes/fold_metrics_complete4.csv",
       "source": "alignment_recompute_2026-10-15/resume_autodl_2026-10-19/report_2026-10-20/fold_metrics_complete4.csv",
       "source_sha256": "2581ffe02e4156c6299a9fc798546b0fa1d0c568b462de5dc81ff7b5b410fb2c",
       "sha256": "2581ffe02e4156c6299a9fc798546b0fa1d0c568b462de5dc81ff7b5b410fb2c",
       "extraction": "byte-exact CSV"
     },
     {
-      "path": "reference/routes/participant_metrics.csv",
+      "path": "reference/legacy399/routes/participant_metrics.csv",
       "source": "alignment_recompute_2026-10-15/resume_autodl_2026-10-19/report_2026-10-20/participant_metrics.csv",
       "source_sha256": "d2d465e32ad365ecddc78d37a02bf4585241d2d2e60149209ce63195ea8f53ad",
       "sha256": "d2d465e32ad365ecddc78d37a02bf4585241d2d2e60149209ce63195ea8f53ad",
       "extraction": "byte-exact CSV"
     },
     {
-      "path": "reference/routes/seed_metrics.csv",
+      "path": "reference/legacy399/routes/seed_metrics.csv",
       "source": "alignment_recompute_2026-10-15/resume_autodl_2026-10-19/report_2026-10-20/seed_metrics.csv",
       "source_sha256": "c9406a93d8d73301de9cb14751ca3652b703416d07b7d0c906ce0d9bf57e5360",
       "sha256": "c9406a93d8d73301de9cb14751ca3652b703416d07b7d0c906ce0d9bf57e5360",
       "extraction": "byte-exact CSV"
     },
     {
-      "path": "reference/routes/route_summary_complete4.csv",
+      "path": "reference/legacy399/routes/route_summary_complete4.csv",
       "source": "alignment_recompute_2026-10-15/resume_autodl_2026-10-19/report_2026-10-20/route_summary_complete4.csv",
       "source_sha256": "48d962a6de564966e27aef25d51955c625c55dcb3306ab9316b4e0fae506466c",
       "sha256": "48d962a6de564966e27aef25d51955c625c55dcb3306ab9316b4e0fae506466c",
       "extraction": "byte-exact CSV"
     },
     {
-      "path": "reference/routes/skip_gain_vs_feeling.csv",
+      "path": "reference/legacy399/routes/skip_gain_vs_feeling.csv",
       "source": "alignment_recompute_2026-10-15/resume_autodl_2026-10-19/report_2026-10-20/skip_gain_vs_feeling.csv",
       "source_sha256": "10d214d234948cb535aada8fca7b11881635216f4dd77c0e94e2c5470aa4de5f",
       "sha256": "10d214d234948cb535aada8fca7b11881635216f4dd77c0e94e2c5470aa4de5f",
       "extraction": "byte-exact CSV"
     },
     {
-      "path": "reference/matched_temporal/seed_subject_scores.csv",
+      "path": "reference/legacy399/matched_temporal/seed_subject_scores.csv",
       "source": "alignment_recompute_2026-10-15/matched_temporal_increment_2026-10-20/report/seed_subject_scores.csv",
       "source_sha256": "54439e78bd9dcd41aceab34babe7f14e3ff475aacc4ee805a5fbd1082955fcfe",
       "sha256": "54439e78bd9dcd41aceab34babe7f14e3ff475aacc4ee805a5fbd1082955fcfe",
       "extraction": "byte-exact CSV"
     },
     {
-      "path": "reference/matched_temporal/paired_contrasts.csv",
+      "path": "reference/legacy399/matched_temporal/paired_contrasts.csv",
       "source": "alignment_recompute_2026-10-15/matched_temporal_increment_2026-10-20/report/paired_contrasts.csv",
       "source_sha256": "78e61f29da73df4af00caede0e95ba1039006ae0b73b0a0a160e514418dc2e26",
       "sha256": "78e61f29da73df4af00caede0e95ba1039006ae0b73b0a0a160e514418dc2e26",
       "extraction": "byte-exact CSV"
     },
     {
-      "path": "reference/matched_temporal/seed_means.csv",
+      "path": "reference/legacy399/matched_temporal/seed_means.csv",
       "source": "alignment_recompute_2026-10-15/matched_temporal_increment_2026-10-20/report/seed_means.csv",
       "source_sha256": "edfde0f999f5922924ea894ec8befd59176cfbae5ac6370a5221dcad10976354",
       "sha256": "edfde0f999f5922924ea894ec8befd59176cfbae5ac6370a5221dcad10976354",
       "extraction": "byte-exact CSV"
     },
     {
-      "path": "reference/matched_temporal/participant_seed_averages.csv",
+      "path": "reference/legacy399/matched_temporal/participant_seed_averages.csv",
       "source": "alignment_recompute_2026-10-15/matched_temporal_increment_2026-10-20/report/participant_seed_averages.csv",
       "source_sha256": "818344ad190dbd5af5ec8ceb09ad59c105f98d603f153af49a66f3f2ab8492db",
       "sha256": "818344ad190dbd5af5ec8ceb09ad59c105f98d603f153af49a66f3f2ab8492db",
       "extraction": "byte-exact CSV"
     },
     {
-      "path": "reference/matched_temporal/summary.csv",
+      "path": "reference/legacy399/matched_temporal/summary.csv",
       "source": "alignment_recompute_2026-10-15/matched_temporal_increment_2026-10-20/report/summary.csv",
       "source_sha256": "3492a56fb7a4c35565cead47b49ded7a6acdad76ef63580224b871c743cecaec",
       "sha256": "3492a56fb7a4c35565cead47b49ded7a6acdad76ef63580224b871c743cecaec",
       "extraction": "byte-exact CSV"
     },
     {
-      "path": "reference/residual/summary.csv",
+      "path": "reference/legacy399/residual/summary.csv",
       "source": "alignment_recompute_2026-10-15/feeling_residual_check_2026-10-21/inference_2026-10-22/results/full/summary.csv",
       "source_sha256": "5b8b94f84f2a77ffed9a243232fecef0655270d247f650fd5784ba50067bd79c",
       "sha256": "5b8b94f84f2a77ffed9a243232fecef0655270d247f650fd5784ba50067bd79c",
       "extraction": "byte-exact CSV"
     },
     {
-      "path": "reference/residual/per_seed.csv",
+      "path": "reference/legacy399/residual/per_seed.csv",
       "source": "alignment_recompute_2026-10-15/feeling_residual_check_2026-10-21/inference_2026-10-22/results/full/per_seed.csv",
       "source_sha256": "b13c2ec1e2e837f5792c6dc0ccb302de87f165ee10a3a52c14ba6520a4a700ae",
       "sha256": "b13c2ec1e2e837f5792c6dc0ccb302de87f165ee10a3a52c14ba6520a4a700ae",
       "extraction": "byte-exact CSV"
     },
     {
-      "path": "reference/residual/per_film.csv",
+      "path": "reference/legacy399/residual/per_film.csv",
       "source": "alignment_recompute_2026-10-15/feeling_residual_check_2026-10-21/inference_2026-10-22/results/full/per_film.csv",
       "source_sha256": "2ac6d34e35b94fa04e9516a33acc42389eec0a2877b6bc777e9790c51a8c1b43",
       "sha256": "2ac6d34e35b94fa04e9516a33acc42389eec0a2877b6bc777e9790c51a8c1b43",
       "extraction": "byte-exact CSV"
     },
     {
-      "path": "reference/columns.json",
+      "path": "reference/legacy399/columns.json",
       "source": "reproducibility_local_2026-10-21/archive/alignment_recompute_2026-10-15/cloud_bundle/manifests/columns.json",
       "source_sha256": "f2a3608f92fb1b1199fd219b7b3d0b3711feec76997d3602b3f8f458290489be",
       "sha256": "f2a3608f92fb1b1199fd219b7b3d0b3711feec76997d3602b3f8f458290489be",

@@ -15,7 +15,7 @@ from emofilm_cpm._training_definitions import fit as original_fit
 from emofilm_cpm.training import fit
 
 ROOT = Path(__file__).resolve().parents[1]
-COLUMNS = json.loads((ROOT / 'reference/columns.json').read_text())
+COLUMNS = json.loads((ROOT / 'reference/legacy399/columns.json').read_text())
 CONFIG = dict(hidden_dim=16, n_layers=1, n_heads=4, dropout=0.0,
               epochs=2, lr=.002, weight_decay=.01, patience=2)
 

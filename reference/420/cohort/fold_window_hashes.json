@@ -1,0 +1,542 @@
+[
+  {
+    "test": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S01_test.npy",
+      "sha256": "f7deb9c5d8855c3b520e3e3d809f133c3fbc67ee1d58ca91d74f9e6bd018ffab"
+    },
+    "test_subject": "sub-S01",
+    "train": {
+      "n_windows": 39703,
+      "path": "manifests/fold_indices/sub-S01_train.npy",
+      "sha256": "4dcee59de5f2461aa36d87b3ef595dbecec3fb3721d9378f059915311cc08dbe"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S01_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1419,
+      "path": "manifests/fold_indices/sub-S02_test.npy",
+      "sha256": "d85b8cc43c0f95e4f09b8dedc5d55bfdc40b249eeee1f9e86fb74997468b7d06"
+    },
+    "test_subject": "sub-S02",
+    "train": {
+      "n_windows": 39702,
+      "path": "manifests/fold_indices/sub-S02_train.npy",
+      "sha256": "d3b522d172a2763f9a7c64a0d0eadd30024b6e07bd3889fdb09d9682a99fa759"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S02_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1417,
+      "path": "manifests/fold_indices/sub-S03_test.npy",
+      "sha256": "26d3eca8f4fc489be95d1428055372dc42b2d7576d98ea16044deda393d99795"
+    },
+    "test_subject": "sub-S03",
+    "train": {
+      "n_windows": 39704,
+      "path": "manifests/fold_indices/sub-S03_train.npy",
+      "sha256": "07efe1578c29a2172b71dd205825ed237c229952f364aecc678cf14fcc80379d"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S03_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1417,
+      "path": "manifests/fold_indices/sub-S04_test.npy",
+      "sha256": "3b729c3f32a6fbd8c966e20ab785797d3d9fe9fd8a875bc1d26264f66226945f"
+    },
+    "test_subject": "sub-S04",
+    "train": {
+      "n_windows": 39704,
+      "path": "manifests/fold_indices/sub-S04_train.npy",
+      "sha256": "3f645f2aec42169d46650d6e673e581208e1f2bf9db43ab0507881e3848d81ed"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S04_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1417,
+      "path": "manifests/fold_indices/sub-S05_test.npy",
+      "sha256": "1aadf2790e6908c6ed7ea0c4a3eaaa1669cc63fe83c709d8f1c5cf619c64f1a3"
+    },
+    "test_subject": "sub-S05",
+    "train": {
+      "n_windows": 39704,
+      "path": "manifests/fold_indices/sub-S05_train.npy",
+      "sha256": "169fa7f6fc3a3e6db453c8e3f5792923585f90cad61526ede57636262eb9ba01"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S05_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S06_test.npy",
+      "sha256": "5aa47af737a384f123e2d00ab01c2d9f2fbbccef95d1d37ce1b4c8e3195af5fe"
+    },
+    "test_subject": "sub-S06",
+    "train": {
+      "n_windows": 39703,
+      "path": "manifests/fold_indices/sub-S06_train.npy",
+      "sha256": "93070cad58d9ec0b9272b6e1ab7d3f2164f1c573eb25a0492a159ff5fffac942"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S06_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1419,
+      "path": "manifests/fold_indices/sub-S07_test.npy",
+      "sha256": "080348d2ae8fd3a7cf360b187ebd3b9c7fdcca0582dd1b75bf145e3552000ea1"
+    },
+    "test_subject": "sub-S07",
+    "train": {
+      "n_windows": 39702,
+      "path": "manifests/fold_indices/sub-S07_train.npy",
+      "sha256": "3094b4fe1a05f1386817bb82eff849c432e952a2f56b813386fccd453bb30ebf"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S07_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S08_test.npy",
+      "sha256": "af95dc805ead2948eea3990c44607b8284588837764456983b1100f567486c9c"
+    },
+    "test_subject": "sub-S08",
+    "train": {
+      "n_windows": 39703,
+      "path": "manifests/fold_indices/sub-S08_train.npy",
+      "sha256": "b2ed132a11eef1749b175449f849e7745709cb8fac91a1e8a7764c879998d775"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S08_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S09_test.npy",
+      "sha256": "3548b94ab542811cc62fbf83f5f4a7c717eebd9c24dbdb7f5c7cb2b590ed165f"
+    },
+    "test_subject": "sub-S09",
+    "train": {
+      "n_windows": 39703,
+      "path": "manifests/fold_indices/sub-S09_train.npy",
+      "sha256": "1fb2e10cb3364372ffccafd81688faa65c9d320fb1c31159332d599ee1c63265"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S09_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S10_test.npy",
+      "sha256": "b8727a135d2f4dad2a61a265b3717d1dc76704f32cd85069c791c15f3e6140ee"
+    },
+    "test_subject": "sub-S10",
+    "train": {
+      "n_windows": 39703,
+      "path": "manifests/fold_indices/sub-S10_train.npy",
+      "sha256": "2f9091e97b05232779149417a12006ff585a71004b8f507165cc600bcec641c4"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S10_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S11_test.npy",
+      "sha256": "f59250352d7fdc6d7f4651e5ba435d8d5a02ac0aa21dd78f442753d40c27dd33"
+    },
+    "test_subject": "sub-S11",
+    "train": {
+      "n_windows": 39703,
+      "path": "manifests/fold_indices/sub-S11_train.npy",
+      "sha256": "506edd30fc17c45d3c6b88859352b4b25bce4ab1fe6e3df7b857b2c9b593ad67"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S11_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S13_test.npy",
+      "sha256": "513dba1fee688658ea3de7d1305c7724678fb1b0fc1f975280b0db971b65af26"
+    },
+    "test_subject": "sub-S13",
+    "train": {
+      "n_windows": 39703,
+      "path": "manifests/fold_indices/sub-S13_train.npy",
+      "sha256": "33e4639534a2b1cfc1ce6627727b81af1d4893937375cc89ffc287fa612e1a57"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S13_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1419,
+      "path": "manifests/fold_indices/sub-S14_test.npy",
+      "sha256": "a8be212d00b7fc2306caf7c5b577056c4a9769d57f509d6ef673db38451673c8"
+    },
+    "test_subject": "sub-S14",
+    "train": {
+      "n_windows": 39702,
+      "path": "manifests/fold_indices/sub-S14_train.npy",
+      "sha256": "946758e3911657dc93f9cf0b4217709120af8c0b7f366012696ef861575b7cfc"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S14_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S15_test.npy",
+      "sha256": "02abf09ef5dadb14143450c0a8b2f4156a6eae687f694c5e04cd84a65688f180"
+    },
+    "test_subject": "sub-S15",
+    "train": {
+      "n_windows": 39703,
+      "path": "manifests/fold_indices/sub-S15_train.npy",
+      "sha256": "09b2f9e72e4f77e90c37d115e4781da6f6db7525cdc3ab81355d801e5f0a4ac0"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S15_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S16_test.npy",
+      "sha256": "b145679a9f87ca7f6127111ff58c3173471ec9ec988eea93b5a70b80731108b4"
+    },
+    "test_subject": "sub-S16",
+    "train": {
+      "n_windows": 39703,
+      "path": "manifests/fold_indices/sub-S16_train.npy",
+      "sha256": "5f9421f3870c7731d850c92a452bdfde5455d71e278564a44486368e1e3823b1"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S16_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S17_test.npy",
+      "sha256": "c086adf84c4b7ab93af645845523c0c05e9b9662e71d0209de612e0c2c040b2b"
+    },
+    "test_subject": "sub-S17",
+    "train": {
+      "n_windows": 39703,
+      "path": "manifests/fold_indices/sub-S17_train.npy",
+      "sha256": "3a31e6911c9711f13a7e6562047acb165d5c6f17251a9fc87f1de4ccdf9fabb0"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S17_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S19_test.npy",
+      "sha256": "969ab5fc7de271c494b00951d68c8118f85972f6fdc28d21de017ba54d0707be"
+    },
+    "test_subject": "sub-S19",
+    "train": {
+      "n_windows": 39703,
+      "path": "manifests/fold_indices/sub-S19_train.npy",
+      "sha256": "b7d8f9165ea57a4db88ae2ea80b291e9f392e3bc1375aff85026faf3e3eb8735"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S19_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S20_test.npy",
+      "sha256": "e01e037b0b33416dd6dd26c3b51a81294303006a534782abfcec700405e29d81"
+    },
+    "test_subject": "sub-S20",
+    "train": {
+      "n_windows": 39703,
+      "path": "manifests/fold_indices/sub-S20_train.npy",
+      "sha256": "cc5fb05acf42c52c08f80902a2b4cf981f97c82a88739afa62204582fdfbed1b"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S20_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S21_test.npy",
+      "sha256": "dea5aabdb62d72037d2624d6fa0d88bef8638699843004a16d752f9a43a9cec8"
+    },
+    "test_subject": "sub-S21",
+    "train": {
+      "n_windows": 39703,
+      "path": "manifests/fold_indices/sub-S21_train.npy",
+      "sha256": "8b89f79fe2113d4fa8ae2e520c00090e0e9dae6b3f4c3f05347f0886d1be1ba0"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S21_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S22_test.npy",
+      "sha256": "c2d1bfe4b68a370eb20914fd9519c2c1df6d391b41cd45781b8c3854970ab1a8"
+    },
+    "test_subject": "sub-S22",
+    "train": {
+      "n_windows": 39703,
+      "path": "manifests/fold_indices/sub-S22_train.npy",
+      "sha256": "eb7bf1e38d28b286d6558974f46f727786b7c2311bb98c6f49986be6b7651762"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S22_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S23_test.npy",
+      "sha256": "b36fa949f9b49349f3b0133790cba6eab0720b55b9822c34356ea39b33f0ec2a"
+    },
+    "test_subject": "sub-S23",
+    "train": {
+      "n_windows": 39703,
+      "path": "manifests/fold_indices/sub-S23_train.npy",
+      "sha256": "f11355ea6258ee28a1f6462ba543770151b9a9ca12232b2b4de53916cc5152ee"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S23_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S24_test.npy",
+      "sha256": "76bad2560881b41d6e24fdcfaeb28e93e77a3eba41a5adf88ba20c15e2848c72"
+    },
+    "test_subject": "sub-S24",
+    "train": {
+      "n_windows": 39703,
+      "path": "manifests/fold_indices/sub-S24_train.npy",
+      "sha256": "8dcb15e0a5151c8f814d5406959505773adcd0ccb49fdbcd0341550f8878e10f"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S24_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S25_test.npy",
+      "sha256": "6683e93dd741f8210dfb3f857360e26b69b7b1fe639f46bd935c8cad98db1eed"
+    },
+    "test_subject": "sub-S25",
+    "train": {
+      "n_windows": 39703,
+      "path": "manifests/fold_indices/sub-S25_train.npy",
+      "sha256": "c129823bba55eaf2fe2e3e2cb0b84c5187e5a1a8f30a7daf26048b1da26e1957"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S25_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S26_test.npy",
+      "sha256": "d7dd7fa1196781edf6f1276c9ffddd4d65342e172b2252ce51c9e5a1eb76733e"
+    },
+    "test_subject": "sub-S26",
+    "train": {
+      "n_windows": 39703,
+      "path": "manifests/fold_indices/sub-S26_train.npy",
+      "sha256": "a3cb95d829b4e46ab3a956590e4773842f147569c141815460f8a5a9b0e97c79"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S26_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1417,
+      "path": "manifests/fold_indices/sub-S27_test.npy",
+      "sha256": "9c8bf59ed73c6c497930454962a5fe23bcccbb527abcce635c52a424bae78a51"
+    },
+    "test_subject": "sub-S27",
+    "train": {
+      "n_windows": 39704,
+      "path": "manifests/fold_indices/sub-S27_train.npy",
+      "sha256": "43968d21443bd48d9bdd7a06203a40505f97fb01d4b9d4a08f34ad5fa9a36648"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S27_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S28_test.npy",
+      "sha256": "1034269b844ddf5e0e012f5b3fbd015dca859a20aea742180944943e1f64f3df"
+    },
+    "test_subject": "sub-S28",
+    "train": {
+      "n_windows": 39703,
+      "path": "manifests/fold_indices/sub-S28_train.npy",
+      "sha256": "2280caff251e9f5c886b70ad33d6bd1efe7feac1e21b1f5d54024a87a60433b5"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S28_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S29_test.npy",
+      "sha256": "d32bcc8bda35c31ce16824e476fcb68b62efba9928e01a29ab41541a57cf2101"
+    },
+    "test_subject": "sub-S29",
+    "train": {
+      "n_windows": 39703,
+      "path": "manifests/fold_indices/sub-S29_train.npy",
+      "sha256": "1176a1512fc1c6f16e85f0cb53fd446b567fc778fa8221490def9005efe313ab"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S29_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S30_test.npy",
+      "sha256": "6346d2154b41efaaf03396b5a282804a448b8d101512e406742c5094feb6c9af"
+    },
+    "test_subject": "sub-S30",
+    "train": {
+      "n_windows": 39703,
+      "path": "manifests/fold_indices/sub-S30_train.npy",
+      "sha256": "98cbe6adabaa9229f8873222439d019879c1e89e2e55f2cd43228885a227d6b4"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S30_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S31_test.npy",
+      "sha256": "ef4b83410d9a72d1be3809f93953591e78eefec46c343a11275fbc47bd6ca8f5"
+    },
+    "test_subject": "sub-S31",
+    "train": {
+      "n_windows": 39703,
+      "path": "manifests/fold_indices/sub-S31_train.npy",
+      "sha256": "d99e28bf1607dc4ec277de8a89efe9c82743f66d2b45885f032e6e8556905d91"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S31_validation.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    }
+  },
+  {
+    "test": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S32_test.npy",
+      "sha256": "e278ea96b325b03dc345d1692e83f3aacb35c520d38b7862e9be3a978592ee4e"
+    },
+    "test_subject": "sub-S32",
+    "train": {
+      "n_windows": 39703,
+      "path": "manifests/fold_indices/sub-S32_train.npy",
+      "sha256": "d99e28bf1607dc4ec277de8a89efe9c82743f66d2b45885f032e6e8556905d91"
+    },
+    "validation": {
+      "n_windows": 1418,
+      "path": "manifests/fold_indices/sub-S32_validation.npy",
+      "sha256": "ef4b83410d9a72d1be3809f93953591e78eefec46c343a11275fbc47bd6ca8f5"
+    }
+  }
+]

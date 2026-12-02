@@ -145,7 +145,7 @@ class NeuralReplayTests(unittest.TestCase):
             self.assertTrue(all(abs(r['delta_change']) < 1e-14 and not r['sign_changed'] for r in contrasts))
 
     def test_matched_bootstrap_and_holm_equal_frozen_analysis(self):
-        source = ROOT / 'reference/matched_temporal'
+        source = ROOT / 'reference/legacy399/matched_temporal'
         folds = pd.read_csv(source / 'seed_subject_scores.csv')
         frame = pd.concat([folds.assign(mode=m) for m in ('saved_arrays', 'head_replay', 'full_chain')])
         with tempfile.TemporaryDirectory() as temp:

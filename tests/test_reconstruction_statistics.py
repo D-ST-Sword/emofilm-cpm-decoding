@@ -7,7 +7,7 @@ import pandas as pd
 from emofilm_cpm.reconstruction import compare_frame
 
 
-REFERENCE = Path(__file__).resolve().parents[1] / "reference"
+REFERENCE = Path(__file__).resolve().parents[1] / "reference/legacy399"
 P_COLUMNS = ("p_raw", "p_holm", "p_signflip", "p_signflip_holm")
 
 

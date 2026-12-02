@@ -26,8 +26,10 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Check source provenance and release content
         run: python -m emofilm_cpm.release_check --root . --staged
-      - name: Recompute frozen reference statistics
-        run: python -m emofilm_cpm.reference --reference-dir reference
+      - name: Verify current 420-run ten-seed reference results
+        run: python -m emofilm_cpm.current420.verify --root .
+      - name: Verify archived 399-run reference statistics
+        run: python -m emofilm_cpm.reference --reference-dir reference/legacy399
       - name: Verify installed release registry
         run: |
           python -m pip install build

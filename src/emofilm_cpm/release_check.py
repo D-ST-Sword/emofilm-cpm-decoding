@@ -36,6 +36,10 @@ SECRET_PATTERNS = (
     r'connect\.[a-z0-9.]*seetacloud\.com',
 )
 ALLOWED_SUFFIXES = {'.py', '.md', '.csv', '.json', '.toml', '.yml', '.yaml', '.txt'}
+REVIEWED_LARGE_FILES = {
+    'reference/420/temporal/feature_metrics.csv':
+        (5457182, '8538079dcd2b430e853f0ab762bd605d36b776eed6de6ac4a0a1a76c319582c2'),
+}
 
 
 def index_entries(root):
@@ -79,10 +83,11 @@ def inspect(root, *, staged=False):
         if path.suffix not in ALLOWED_SUFFIXES and name not in ('.gitignore', '.gitattributes'):
             raise ValueError('Unexpected file type: ' + name)
         metadata = path.stat()
-        if metadata.st_size > 5_000_000:
+        reviewed = REVIEWED_LARGE_FILES.get(name)
+        if metadata.st_size > 5_000_000 and (not reviewed or metadata.st_size != reviewed[0]):
             raise ValueError('Large file requires separate review: ' + name)
         data = path.read_bytes()
-        if len(data) > 5_000_000:
+        if len(data) > 5_000_000 and (len(data), hashlib.sha256(data).hexdigest()) != reviewed:
             raise ValueError('Large file requires separate review: ' + name)
         if staged:
             mode, object_id = entries[name]

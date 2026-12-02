@@ -20,7 +20,7 @@ from scipy import stats
 from emofilm_cpm import reference as ref
 
 
-REFERENCE = Path(__file__).resolve().parents[1] / "reference"
+REFERENCE = Path(__file__).resolve().parents[1] / "reference/legacy399"
 
 
 class PairedStatisticsTests(unittest.TestCase):

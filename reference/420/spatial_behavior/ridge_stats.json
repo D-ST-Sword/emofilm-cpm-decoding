@@ -1,0 +1,35 @@
+{
+  "friedman_chi2": 120.0,
+  "friedman_p": 5.341471565244885e-25,
+  "comparisons": [
+    {
+      "comparison": "Feeling - Appraisal",
+      "t": 7834.246482932129,
+      "p": 2.7915555069976047e-93,
+      "p_bonferroni": 1.1166222027990419e-92,
+      "mean_difference": 0.10286682357085161
+    },
+    {
+      "comparison": "Feeling - Expression",
+      "t": 7073.147926150098,
+      "p": 5.407491383866758e-92,
+      "p_bonferroni": 2.162996553546703e-91,
+      "mean_difference": 0.0693410350790437
+    },
+    {
+      "comparison": "Feeling - Action",
+      "t": 6587.459245297043,
+      "p": 4.2554401080104396e-91,
+      "p_bonferroni": 1.7021760432041759e-90,
+      "mean_difference": 0.05421073330110155
+    },
+    {
+      "comparison": "Feeling - Physiology",
+      "t": 7776.26046776735,
+      "p": 3.462683220995003e-93,
+      "p_bonferroni": 1.3850732883980012e-92,
+      "mean_difference": 0.05775566920676813
+    }
+  ],
+  "note": "Stimulus-locked label-space reconstruction; no new stimulus-generalization claim."
+}

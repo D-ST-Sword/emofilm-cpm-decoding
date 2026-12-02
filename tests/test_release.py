@@ -78,6 +78,29 @@ class ReleaseTests(unittest.TestCase):
                 inspect(root)
             self.assertNotIn(value, str(raised.exception))
 
+    def test_large_file_exception_requires_exact_size_hash_and_path(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            self.fixture(root)
+            data = b'x' * 5_000_001
+            path = root / 'reviewed.csv'
+            path.write_bytes(data)
+            reviewed = {'reviewed.csv': (len(data), hashlib.sha256(data).hexdigest())}
+            with self.assertRaisesRegex(ValueError, 'Large file'):
+                inspect(root)
+            with patch.object(release_check, 'REVIEWED_LARGE_FILES', reviewed):
+                self.assertEqual(len(inspect(root)), 5)
+                path.write_bytes(b'y' + data[1:])
+                with self.assertRaisesRegex(ValueError, 'Large file'):
+                    inspect(root)
+                path.write_bytes(data + b'x')
+                with self.assertRaisesRegex(ValueError, 'Large file'):
+                    inspect(root)
+                path.unlink()
+                (root / 'unreviewed.csv').write_bytes(data)
+                with self.assertRaisesRegex(ValueError, 'Large file'):
+                    inspect(root)
+
     def test_binary_and_symlinks_rejected(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)

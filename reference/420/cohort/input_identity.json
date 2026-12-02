@@ -1,0 +1,28 @@
+{
+  "added21_report_sha256": "3ab5f5b8c2d9a2086c1960938cdd0ad4e7d056808c3b40a5e92fe67fd368c1bd",
+  "builder_sha256": "10d36d722c8afef7de0e3f349b00c99a8ea83ef9189f5ce8fc690659a874a942",
+  "content_tree_excludes": [
+    "manifests/input_identity.json",
+    "manifests/input_sha256.json"
+  ],
+  "content_tree_sha256": "93971fee61f2ac6be0cc506d32fb37e0c39ed26cf2557664eba83ed82ccf9407",
+  "corrected399_release_sha256": "4c286100755fb01e46aa4ef7aee6a7352b052f7891a3719b7044722033959903",
+  "initialization": "from_scratch",
+  "n_films": 14,
+  "n_runs": 420,
+  "n_subjects": 30,
+  "n_windows": 42539,
+  "numpy": "1.26.2",
+  "protocol_id": "emofilm_clock_corrected_full420_v1_20261104",
+  "python": "3.9.18",
+  "schema_version": 1,
+  "source_counts": {
+    "added21": 21,
+    "corrected399": 399
+  },
+  "source_windows": {
+    "added21": 2286,
+    "corrected399": 40253
+  },
+  "trained_artifacts": false
+}
